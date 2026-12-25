@@ -1,0 +1,13 @@
+---
+/** Every city's drawing, once, for Scene.astro to use. */
+import { cities } from '../data/trip';
+import Art from './Art.astro';
+
+const scenes = new Set(cities.map(({ scene }) => scene));
+---
+
+<svg aria-hidden="true" width="0" height="0" style="position: absolute">
+  {[...scenes].map((name) => (
+    <Art name={`cities/${name}`} id={`scene-${name}`} />
+  ))}
+</svg>

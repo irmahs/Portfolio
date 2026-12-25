@@ -1,0 +1,11 @@
+---
+/** A city's drawing. The drawings are in the page once (see Scenes.astro) and used many times. */
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+
+<svg class="scene" aria-hidden="true">
+  <use href={`#scene-${name}`}></use>
+</svg>

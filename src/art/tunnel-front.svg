@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 -16 84 146" stroke-width=".7" stroke-linejoin="round">
+<path d="M54 130L54 58L66 48L110 48L110 130Z" fill="#F3E6C6" stroke="#F3E6C6"/>
+<path d="M80 130L80 48L110 48L110 130Z" fill="#DCC99C" stroke="#DCC99C"/>
+<path d="M28 64L46 42L110 42L110 52L52 52L40 66L40 130L28 130Z" fill="#B8A371" stroke="#B8A371"/>
+<path d="M28 64L46 42L110 42L110 46L48 46L32 66L32 130L28 130Z" fill="#F3E6C6" stroke="#F3E6C6"/>
+<path d="M60 72L76 72L76 75L60 75Z" fill="#C9B482" stroke="#C9B482"/>
+<path d="M84 72L100 72L100 75L84 75Z" fill="#C9B482" stroke="#C9B482"/>
+<path d="M70 92L86 92L86 95L70 95Z" fill="#C9B482" stroke="#C9B482"/>
+<path d="M94 92L110 92L110 95L94 95Z" fill="#C9B482" stroke="#C9B482"/>
+<path d="M60 112L76 112L76 115L60 115Z" fill="#C9B482" stroke="#C9B482"/>
+<path d="M84 112L100 112L100 115L84 115Z" fill="#C9B482" stroke="#C9B482"/>
+<path d="M73 42L79 42L79 30L73 30Z" fill="#22305E" stroke="#22305E"/>
+<path d="M58 -14L94 -14L102 -6L102 24L94 32L58 32L50 24L50 -6Z" fill="#FBD45C" stroke="#FBD45C"/>
+<path d="M76 -14L94 -14L102 -6L102 24L94 32L76 32Z" fill="#EFBF3E" stroke="#EFBF3E"/>
+<text x="76" y="23" text-anchor="middle" font-family="Zen Antique Soft,serif" font-size="40" fill="#22305E">?</text>
+</svg>
