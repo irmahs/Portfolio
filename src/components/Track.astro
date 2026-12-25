@@ -1,0 +1,42 @@
+---
+/**
+ * The road along the bottom of one city on the map. Each trip takes 5 seconds and crosses two cities,
+ * so a vehicle is drawn in both: leaving this one, and arriving in the next.
+ */
+import '../styles/travel.css';
+import { cities } from '../data/trip';
+import Art from './Art.astro';
+
+interface Props {
+  city: number;
+}
+const { city } = Astro.props;
+
+/** Seconds: when the first trip starts, once the map has unfolded, and how long each one takes. */
+const START = 5;
+const TRIP = 5;
+
+const last = cities.length - 1;
+const rides = [city - 1, city].filter((i) => i >= 0);
+---
+
+<span class="track" aria-hidden="true">
+  {city === last && <Art name="tunnel-back" class="tunnel" />}
+  {rides.map((i) => {
+    const { art, width, moves } = cities[i].leavesBy;
+    return (
+      <span
+        class:list={['ride', { leaves: i === last }]}
+        style={`--d:${START + i * TRIP}s;left:${i === city ? 50 : -50}%`}
+      >
+        <span class:list={['ride-lift', moves]}>
+          <span class="flip" style={`width:${width}px;margin-left:${-width / 2}px`}>
+            <Art name={`vehicles/${art}`} />
+          </span>
+        </span>
+      </span>
+    );
+  })}
+  {city > 0 && <Art name="burst" class="sparkles" style={`--d:${START + city * TRIP - 0.12}s`} />}
+  {city === last && <Art name="tunnel-front" class="tunnel" />}
+</span>
