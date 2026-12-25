@@ -2,7 +2,7 @@
 import '../styles/projects.css';
 import { Image } from 'astro:assets';
 import { hub, leaderboard, spoken, toolbox } from '../data/projects';
-import { attr, en } from '../data/text';
+import { attr } from '../data/text';
 import { photo } from '../data/photos';
 import Chips from './Chips.astro';
 import Passport from './Passport.astro';
@@ -20,7 +20,6 @@ import T from './T.astro';
           <Image
             src={photo(image)}
             {...attr('alt', leaderboard.photo)}
-            alt={en(leaderboard.photo)}
             widths={[400, 720, 1040]}
             sizes="(max-width: 560px) 88vw, 400px"
           />

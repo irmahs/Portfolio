@@ -8,9 +8,7 @@
   height: min(100vh, 1000px);
   min-height: 700px;
   overflow: hidden;
-  background: #fffdf6;
   z-index: 1;
-  isolation: isolate;
   background: #fff6d6;
 }
 .creases {
@@ -36,14 +34,16 @@
   aspect-ratio: 1;
   transform: translateY(50%);
 }
+.paper path:first-child {
+  fill: var(--paper);
+}
 .map {
   animation: map-shadow 0.7s 3.8s backwards;
   list-style: none;
   margin: 0;
   padding: 0;
+  width: var(--mw);
   display: flex;
-  position: relative;
-  z-index: 2;
   filter: drop-shadow(0 16px 18px rgba(71, 82, 130, 0.24));
 }
 .mapbox {
@@ -87,7 +87,7 @@
 }
 .tag {
   animation: fade 0.6s 4.35s backwards;
-  background: #fffdf6;
+  background: var(--paper);
   padding: 5px 15px 6px;
   clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%);
 }
@@ -97,7 +97,7 @@
   border: 0;
   background: none;
   cursor: pointer;
-  color: #22305e;
+  color: var(--ink);
   font-size: clamp(18px, 1.6vw, 25px);
   line-height: 1.15;
   display: flex;
@@ -112,14 +112,14 @@
     sans-serif;
 }
 .city:hover .tag {
-  background: #fbd45c;
+  background: var(--sun);
 }
-.panel.on .tag {
-  background: #22305e;
-  color: #fffdf6;
+.city[aria-expanded='true'] .tag {
+  background: var(--ink);
+  color: var(--paper);
 }
 .city:focus-visible {
-  outline: 3px solid #22305e;
+  outline: 3px solid var(--ink);
   outline-offset: -6px;
 }
 .story {
@@ -131,10 +131,10 @@
   align-items: baseline;
   box-sizing: border-box;
   min-height: 118px;
-  padding: 36px clamp(20px, 5.5vw, 84px) 22px;
+  padding: 36px var(--gutter) 22px;
   margin-top: -16px;
   transform-origin: 50% 0;
-  background: linear-gradient(rgba(34, 48, 94, 0.16), transparent 26px), #fffdf6;
+  background: linear-gradient(rgba(34, 48, 94, 0.16), transparent 26px), var(--paper);
   animation: drop 0.8s 4.4s cubic-bezier(0.05, 0.7, 0.1, 1) both;
 }
 .story p {
@@ -149,12 +149,11 @@
   top: 16px;
   right: clamp(16px, 5.5vw, 84px);
   display: flex;
-  box-sizing: border-box;
   height: 44px;
   padding: 3px;
   border: 1px solid #6e7891;
   border-radius: 22px;
-  background: #fffdf6;
+  background: var(--paper);
   cursor: pointer;
 }
 .language::before {
@@ -165,7 +164,7 @@
   width: 44px;
   height: 36px;
   border-radius: 18px;
-  background: #22305e;
+  background: var(--ink);
   transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 .to-fr .language::before {
@@ -178,11 +177,9 @@
   width: 44px;
 }
 .language svg {
-  display: block;
   width: 24px;
-  height: 24px;
   border-radius: 50%;
-  box-shadow: 0 0 0 1.5px #fffdf6;
+  box-shadow: 0 0 0 1.5px var(--paper);
   transition: opacity 0.2s;
 }
 .language .flag-fr svg,
@@ -197,7 +194,7 @@
   scale: 0.97;
 }
 .language:focus-visible {
-  outline: 2px solid #22305e;
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 .language {
@@ -213,7 +210,7 @@
   align-content: center;
   justify-content: space-between;
   gap: 18px 60px;
-  padding: 30px clamp(20px, 5.5vw, 84px) 44px;
+  padding: 30px var(--gutter) 44px;
 }
 .intro h1 {
   animation-delay: 4.1s;
@@ -260,19 +257,15 @@
 }
 .stop p.serif {
   flex: 0 0 auto;
-  max-width: none;
   font-size: 28px;
   line-height: 1.2;
   color: #c23a2b;
 }
-@media (prefers-reduced-motion: reduce) {
-  .language::before,
-  .language svg {
-    transition: none;
-  }
-}
 @media (max-width: 820px) {
   .hero {
+    --mw: 1240px;
+    --s0: calc(84vw / 1240px);
+    --sx: calc(50vw - 620px);
     height: auto;
     min-height: 0;
   }
@@ -281,14 +274,6 @@
     overflow-y: hidden;
     padding-top: 26px;
     margin-top: -26px;
-  }
-  .hero {
-    --mw: 1240px;
-    --s0: calc(84vw / 1240px);
-    --sx: calc(50vw - 620px);
-  }
-  .map {
-    width: 1240px;
   }
   .story {
     margin-top: 0;
@@ -303,7 +288,7 @@
   .pin .hero {
     position: sticky;
     top: min(0px, calc(100vh - 700px));
-    height: max(100vh, 700px);
+    height: 100vh;
   }
 }
 @keyframes map-shadow {

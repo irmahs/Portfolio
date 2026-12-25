@@ -1,6 +1,6 @@
 ---
 import '../styles/hero.css';
-import { cv, name } from '../data/site';
+import { cv, cvLabel, name } from '../data/site';
 import { attr } from '../data/text';
 import { cities } from '../data/trip';
 import Art from './Art.astro';
@@ -33,19 +33,19 @@ import Unfold from './Unfold.astro';
             <T text={{ en: 'Contact me', fr: 'Me contacter' }} />
           </a>
           <a class="btn" {...attr('href', cv)}>
-            <T text={{ en: 'Download my CV', fr: 'Télécharger mon CV' }} />
+            <T text={cvLabel} />
           </a>
         </div>
       </div>
     </div>
     <div class="map-wrap">
       <div class="paper">
-        <Art name="paper" class="creases" />
+        <Art name="creases" class="creases" />
       </div>
       <div class="mapbox">
         <ol class="map" {...attr('aria-label', { en: 'Places I have lived', fr: 'Les villes où j’ai vécu' })}>
           {cities.map((city, i) => (
-            <li class:list={['panel', { on: i === 0 }]}>
+            <li class="panel">
               <Scene name={city.scene} />
               <Track city={i} />
               <span class="shade" aria-hidden="true" />

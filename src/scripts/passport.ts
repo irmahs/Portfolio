@@ -8,7 +8,6 @@ stamps.forEach((stamp, picked) =>
   stamp.addEventListener('click', () => {
     pages.forEach((page, i) => page.classList.toggle('on', i === picked));
     stamps.forEach((other, i) => {
-      other.classList.toggle('on', i === picked);
       other.setAttribute('aria-pressed', String(i === picked));
     });
   }),
