@@ -249,11 +249,10 @@
     transform: none;
   }
   .passport-left {
-    transform-origin: 50% 100%;
-    transform: rotateX(calc(-179.9deg * var(--shut, 0)));
+    transform: none;
   }
   .passport-cover {
-    transform: rotateX(180deg);
+    display: none;
   }
   .passport-inside {
     padding: 10px 10px 0;
