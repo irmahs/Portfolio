@@ -1,0 +1,18 @@
+---
+import { technology } from '../data/site';
+import { attr, type Text } from '../data/text';
+import T from './T.astro';
+
+interface Props {
+  items: Text[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="chips" {...attr('aria-label', technology)}>
+  {items.map((item) => (
+    <li>
+      <T text={item} />
+    </li>
+  ))}
+</ul>
