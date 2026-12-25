@@ -18,9 +18,13 @@ import { description, name } from '../data/site';
     <meta property="og:description" content={description} />
     <script is:inline>
       // Before anything is drawn, so a visitor who chose French never sees the page in English first.
-      if (localStorage.getItem('lang') === 'fr') {
-        document.documentElement.lang = 'fr';
-        document.documentElement.classList.add('to-fr');
+      try {
+        if (localStorage.getItem('lang') === 'fr') {
+          document.documentElement.lang = 'fr';
+          document.documentElement.classList.add('to-fr');
+        }
+      } catch {
+        // The browser blocks storage: the page starts in English.
       }
     </script>
   </head>
