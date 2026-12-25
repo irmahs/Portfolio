@@ -45,7 +45,11 @@ function resize(change: () => void) {
 
 button.addEventListener('click', () => {
   french = !french;
-  localStorage.setItem('lang', french ? 'fr' : 'en');
+  try {
+    localStorage.setItem('lang', french ? 'fr' : 'en');
+  } catch {
+    // The browser blocks storage: the language still changes, but is not remembered.
+  }
   root.classList.toggle('to-fr', french);
   label();
   clearTimeout(timer);

@@ -3,7 +3,6 @@
   inset: 0;
   z-index: 9;
   visibility: hidden;
-  pointer-events: none;
   overflow: hidden;
   background: #f2705a;
   animation: unfold 4.1s both;
