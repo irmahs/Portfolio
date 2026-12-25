@@ -16,7 +16,7 @@ My portfolio as a paper map: it unfolds, follows the cities I have lived in, and
 
 ## Built with
 
-[Astro](https://astro.build) and TypeScript. Astro turns the components into one plain HTML page, so visitors only download a few small scripts.
+[Astro](https://astro.build), TypeScript and [GSAP](https://gsap.com). Astro turns the components into one plain HTML page. GSAP runs the animations: the timings are at the top of `src/scripts/opening.ts` and `src/scripts/travel.ts`, and the shared eases are in `src/scripts/motion.ts`.
 
 | Folder | What is in it |
 |---|---|
@@ -24,7 +24,7 @@ My portfolio as a paper map: it unfolds, follows the cities I have lived in, and
 | `src/components/` | One component for each part of the page |
 | `src/art/` | The drawings, as SVG |
 | `src/images/` | Screenshots of the apps. Astro resizes and compresses them. |
-| `src/scripts/` | The map, the passport, the cards, the language switch and the snow |
+| `src/scripts/` | The opening, the trip, the map, the passport, the cards, the language switch and the snow |
 | `src/styles/` | One style sheet for each part of the page |
 
 To change a text, a date or a skill, edit the matching file in `src/data/`.
