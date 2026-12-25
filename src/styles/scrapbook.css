@@ -28,7 +28,7 @@
 .scrap::before {
   content: attr(data-letter);
 }
-/* Eight kinds of paper, in turn */
+/* Eight kinds of paper, in turn: patterned, plain, patterned, plain... */
 /* Medieval: a framed first letter in brown ink on parchment, filled with leaves */
 .scrap:nth-of-type(8n + 2) {
   min-width: 1.16em;
@@ -157,9 +157,9 @@
   );
   transform: rotate(-4deg);
 }
-/* Ink brush on washi paper */
+/* Ink brush on mint paper */
 .scrap:nth-of-type(8n + 7) {
-  background: url('../art/washi.svg') 0 0/0.344em;
+  background: #8fd9bd;
   min-width: 0.36em;
   padding: 0 0.05em 0.06em;
   font:
@@ -179,11 +179,9 @@
   padding-right: 0.2em;
   transform: rotate(-5deg);
 }
-/* Handwriting on a lined page */
+/* Handwriting on blue paper */
 .scrap:nth-of-type(8n + 9) {
-  background:
-    linear-gradient(90deg, transparent 0.1em, #ef8168 0.1em 0.13em, transparent 0.13em),
-    repeating-linear-gradient(var(--paper) 0 0.2em, #b4c3f2 0.2em 0.23em);
+  background: #b4c3f2;
   font:
     700 1.14em/0.88 'Dancing Script',
     cursive;
