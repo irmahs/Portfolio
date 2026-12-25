@@ -24,46 +24,6 @@
 .card > div > div + div {
   transform: rotateY(180deg);
 }
-.hold .card > div {
-  transform: none;
-}
-.play .card-1 > div {
-  animation: card-turn 0.55s 0.1s cubic-bezier(0.4, 0.1, 0.2, 1) both;
-}
-.play .card-2 > div {
-  animation: card-turn 0.55s 0.55s cubic-bezier(0.4, 0.1, 0.2, 1) both;
-}
-.play .card-3 > div {
-  animation: card-turn 0.6s 2.3s cubic-bezier(0.4, 0.1, 0.2, 1) both;
-}
-.play .card-3 {
-  animation: wiggle 1.1s 1.2s ease-in-out both;
-  cursor: pointer;
-}
-.flyer {
-  transform-origin: 410px 169px;
-}
-.hold .flyer {
-  opacity: 0;
-}
-.play .flyer {
-  animation: fly-in 1.6s 2.75s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-}
-.peek .card-3 > div {
-  animation: card-turn 0.55s cubic-bezier(0.4, 0.1, 0.2, 1) both;
-}
-.peek .flyer {
-  animation: fly-in 1.6s 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-}
-.peek .trail {
-  animation: fade 0.5s 1.5s both;
-}
-.hold .trail {
-  opacity: 0;
-}
-.play .trail {
-  animation: fade 0.5s 3.85s both;
-}
 .glider {
   animation: glide 5s ease-in-out infinite alternate;
 }
@@ -161,54 +121,6 @@
 }
 .icon-link.email:focus-visible {
   outline-color: #22305e;
-}
-.fold .card > div {
-  transform: none;
-  transition: transform 0.35s cubic-bezier(0.4, 0.1, 0.2, 1);
-}
-.fold .flyer,
-.fold .trail {
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-@keyframes card-turn {
-  from {
-    transform: none;
-  }
-}
-@keyframes wiggle {
-  0%,
-  100% {
-    transform: none;
-  }
-  14% {
-    transform: rotate(-6deg);
-  }
-  30% {
-    transform: rotate(6deg);
-  }
-  46% {
-    transform: rotate(-5deg);
-  }
-  62% {
-    transform: rotate(5deg);
-  }
-  80% {
-    transform: rotate(-2deg);
-  }
-}
-@keyframes fly-in {
-  from {
-    opacity: 0;
-    transform: translate(var(--fx, -390px), var(--fy, -370px)) scale(0.4);
-  }
-  12% {
-    opacity: 1;
-  }
-  55% {
-    transform: translate(calc(var(--fx, -390px) * 0.2 + 40px), calc(var(--fy, -370px) * 0.3 + 90px))
-      rotate(38deg) scale(0.8);
-  }
 }
 @keyframes glide {
   from {

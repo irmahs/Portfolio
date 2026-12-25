@@ -6,7 +6,13 @@
   pointer-events: none;
   overflow: hidden;
   background: #f2705a;
-  animation: unfold 4.1s both;
+}
+.waiting .unfold,
+.opening .unfold {
+  visibility: visible;
+}
+.waiting .sheet {
+  visibility: hidden;
 }
 .sheet {
   position: absolute;
@@ -15,7 +21,6 @@
   width: 100%;
   aspect-ratio: 1;
   perspective: 3600px;
-  animation: sheet 4.1s both;
 }
 .flap-print,
 .sheet-front {
@@ -49,7 +54,6 @@
 }
 .unfold .creases + .creases {
   clip-path: inset(calc(50% - var(--h) / 2) 0);
-  animation: creases-out 4.1s both;
 }
 .band {
   position: absolute;
@@ -73,10 +77,6 @@
   width: 50%;
   height: 50%;
   transform-style: preserve-3d;
-  position: absolute;
-  width: 50%;
-  height: 50%;
-  transform-style: preserve-3d;
 }
 .flap,
 .face {
@@ -88,7 +88,7 @@
   backface-visibility: hidden;
 }
 .flap {
-  animation: unfold-flap 0.75s var(--d) cubic-bezier(0.5, 0, 0.3, 1) both;
+  transform: rotate3d(var(--axis), calc(var(--turn) * var(--fold, 0)));
 }
 @media (max-width: 820px) {
   .unfold {
@@ -100,62 +100,5 @@
   .unfold {
     position: fixed;
     height: auto;
-  }
-}
-@keyframes unfold {
-  0%,
-  99% {
-    visibility: visible;
-  }
-  57% {
-    background: #f2705a;
-  }
-  80%,
-  100% {
-    background: #fff6d6;
-  }
-  92% {
-    clip-path: inset(0);
-    opacity: 1;
-  }
-  92.01% {
-    clip-path: inset(var(--hb, 100%) 0 0);
-    opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    clip-path: inset(var(--hb, 100%) 0 0);
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-@keyframes sheet {
-  0% {
-    transform: translate(var(--sx, 0px), -50%) scale(0.03) rotate(-120deg);
-    animation-timing-function: cubic-bezier(0.2, 1.1, 0.4, 1);
-  }
-  17%,
-  55% {
-    transform: translate(var(--sx, 0px), -50%) scale(var(--s0));
-    animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
-  }
-  90%,
-  100% {
-    transform: translate(0px, calc(var(--dy, 16vh) - 50%));
-  }
-}
-@keyframes creases-out {
-  0%,
-  55% {
-    opacity: 1;
-  }
-  80%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes unfold-flap {
-  from {
-    transform: var(--r);
   }
 }

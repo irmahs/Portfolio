@@ -78,7 +78,7 @@ const code = (name: string) => `V<IRMA<<${name.toUpperCase().replaceAll(' ', '<'
             class:list={{ on: i === 0 }}
             aria-pressed={i === 0 ? 'true' : 'false'}
             {...attr('aria-label', app.name)}
-            style={`--r:${app.tilt}deg;--d:${(0.95 + i * 0.13).toFixed(2)}s`}
+            style={`--r:${app.tilt}deg`}
           >
             <Art name={`stamps/${app.id}`} class="stamp-art" />
           </button>

@@ -1,5 +1,6 @@
 ---
-/** The opening: a folded square of paper spins in, unfolds corner by corner and becomes the map. */
+/** The opening: a folded square of paper spins in, unfolds corner by corner and becomes the map.
+ * src/scripts/opening.ts moves it. */
 import '../styles/unfold.css';
 import { cities } from '../data/trip';
 import Art from './Art.astro';
@@ -8,32 +9,32 @@ import Scene from './Scene.astro';
 const corners = [
   {
     at: 'left:0;top:0',
-    fold: '1,-1,0,-180deg',
-    start: 0.85,
+    axis: '1,-1,0',
+    turn: '-180deg',
     inside: '0 0,100% 0,0 100%',
     outside: '100% 0,100% 100%,0 100%',
     color: '#7f9be8',
   },
   {
     at: 'right:0;bottom:0',
-    fold: '1,-1,0,180deg',
-    start: 1.05,
+    axis: '1,-1,0',
+    turn: '180deg',
     inside: '100% 0,100% 100%,0 100%',
     outside: '0 0,100% 0,0 100%',
     color: '#33499b',
   },
   {
     at: 'right:0;top:0',
-    fold: '1,1,0,-180deg',
-    start: 1.25,
+    axis: '1,1,0',
+    turn: '-180deg',
     inside: '0 0,100% 0,100% 100%',
     outside: '0 0,0 100%,100% 100%',
     color: '#6c8ae0',
   },
   {
     at: 'left:0;bottom:0',
-    fold: '1,1,0,180deg',
-    start: 1.45,
+    axis: '1,1,0',
+    turn: '180deg',
     inside: '0 0,0 100%,100% 100%',
     outside: '0 0,100% 0,100% 100%',
     color: '#4765c4',
@@ -52,9 +53,9 @@ const corners = [
         ))}
       </div>
     </div>
-    {corners.map(({ at, fold, start, inside, outside, color }) => (
+    {corners.map(({ at, axis, turn, inside, outside, color }) => (
       <div class="quarter" style={at}>
-        <div class="flap" style={`--r:rotate3d(${fold});--d:${start}s`}>
+        <div class="flap" style={`--axis:${axis};--turn:${turn}`}>
           <div class="face" style={`clip-path:polygon(${inside})`}>
             <div class="flap-print" style={at}>
               <div class="band">
@@ -68,7 +69,7 @@ const corners = [
           </div>
           <div
             class="face"
-            style={`transform:rotate3d(${fold});background:${color};clip-path:polygon(${outside})`}
+            style={`transform:rotate3d(${axis},${turn});background:${color};clip-path:polygon(${outside})`}
           />
         </div>
       </div>

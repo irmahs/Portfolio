@@ -1,0 +1,18 @@
+import { gsap } from 'gsap';
+import { CustomEase } from 'gsap/CustomEase';
+
+gsap.registerPlugin(CustomEase);
+
+/** An ease written with the same four numbers as CSS cubic-bezier(), so cubic-bezier.com can preview it. */
+export const curve = (x1: number, y1: number, x2: number, y2: number) => {
+  const points = [x1, y1, x2, y2].join();
+  return CustomEase.create(points, points);
+};
+
+/** The eases used in several places. */
+export const SOFT = curve(0.25, 0.1, 0.25, 1);
+export const SETTLE = curve(0.05, 0.7, 0.1, 1);
+
+gsap.defaults({ ease: SOFT });
+
+export { gsap };
