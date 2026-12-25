@@ -59,12 +59,25 @@
   transform: rotate(5deg) translateY(-0.04em);
   clip-path: polygon(0 3%, 60% 6%, 100% 0, 96% 50%, 100% 95%, 55% 100%, 5% 96%, 4% 50%);
 }
-/* Crumpled paper */
+/* Pencil on crumpled paper: the strokes show through the letter */
 .scrap:nth-of-type(8n + 6) {
-  background: url('../art/crumpled.svg') 0 0/100% 100%;
+  background:
+    repeating-linear-gradient(
+      118deg,
+      #3b3d46 0 0.035em,
+      #6d6f79 0.035em 0.05em,
+      #2f3139 0.05em 0.095em,
+      #7d7f88 0.095em 0.108em,
+      #444650 0.108em 0.15em
+    ),
+    url('../art/crumpled.svg') 0 0/100% 100%;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
   font:
-    700 0.86em/1.16 'Zen Maru Gothic',
-    sans-serif;
+    700 1.1em/0.91 'Cabin Sketch',
+    cursive;
+  color: transparent;
+  -webkit-text-stroke: 0.012em #3b3d46;
   text-transform: uppercase;
   clip-path: polygon(
     3% 7%,
@@ -97,7 +110,7 @@
   background: url('../art/bricks.svg') 0 0/0.66em;
   color: var(--sun);
   font:
-    400 1em/1 'Sedgwick Ave Display',
+    400 0.94em/1.06 'Permanent Marker',
     cursive;
   -webkit-text-stroke: 0.13em var(--ink);
   paint-order: stroke fill;
