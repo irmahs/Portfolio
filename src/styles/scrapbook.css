@@ -28,7 +28,7 @@
 .scrap::before {
   content: attr(data-letter);
 }
-/* In turn: a fancy letter on plain paper, then a simple letter on fancy paper */
+/* In turn. A fancy letter gets plain paper, a simple letter gets fancy paper. */
 /* Medieval: a framed first letter, filled with leaves */
 .scrap:nth-of-type(8n + 2) {
   min-width: 1.16em;
@@ -46,26 +46,27 @@
   clip-path: polygon(2% 3%, 52% 0, 98% 2%, 100% 58%, 98% 98%, 42% 100%, 1% 97%, 0 45%);
   transform: rotate(-4deg);
 }
-/* Washi paper, with waves */
-.scrap:nth-of-type(8n + 3) {
-  min-width: 0.86em;
-  background: url('../art/washi.svg') 0 0/0.62em;
-  font:
-    700 0.9em/1.11 'Zen Maru Gothic',
-    sans-serif;
-  text-transform: uppercase;
-  transform: rotate(4deg) translateY(0.03em);
-}
 /* Calligraphy */
-.scrap:nth-of-type(8n + 4) {
-  min-width: 0.58em;
-  padding: 0.05em 0.15em 0.02em 0.06em;
-  background: var(--paper);
+.scrap:nth-of-type(8n + 3) {
+  background: #8fd9bd;
   font:
-    400 1.5em/0.76 'Pinyon Script',
+    400 0.96em/1.04 'Pinyon Script',
     cursive;
-  -webkit-text-stroke: 0.014em;
-  transform: rotate(-3deg) translateY(0.02em);
+  -webkit-text-stroke: 0.02em;
+  text-transform: uppercase;
+  padding: 0.1em 0.2em 0.08em 0.12em;
+  transform: rotate(4deg) translateY(-0.03em);
+}
+/* Grid paper */
+.scrap:nth-of-type(8n + 4) {
+  background:
+    linear-gradient(#b9c1fa 0.03em, transparent 0) 0 0.07em/100% 0.17em,
+    linear-gradient(90deg, #b9c1fa 0.03em, transparent 0) 0.07em 0/0.17em 100%,
+    var(--paper);
+  font:
+    700 1em/1 'Courier New',
+    monospace;
+  transform: rotate(-3deg);
 }
 /* Comic Sans, or its lookalike on devices without it, on a taped sticky note with a curled corner */
 .scrap:nth-of-type(8n + 5) {
@@ -75,8 +76,8 @@
   margin-inline: -0.02em -0.03em;
   padding: 0.08em 0.1em 0.06em;
   background:
-    linear-gradient(315deg, #fff0bd 0.1em, #e2b437 0.17em, transparent 0.34em),
-    linear-gradient(#f3c94c, #fcd968 28%, var(--sun));
+    linear-gradient(315deg, #dfe3ff 0.1em, #7f8be6 0.17em, transparent 0.34em),
+    linear-gradient(#97a2f3, #a9b2f9 28%, #a2acf8);
   font:
     700 0.94em/1.06 'Comic Sans MS',
     'Comic Relief',
@@ -114,34 +115,13 @@
   );
   transform: rotate(-7deg);
 }
-/* Pencil: the strokes show through the letter */
-.scrap:nth-of-type(8n + 6) {
-  background:
-    repeating-linear-gradient(
-      118deg,
-      #2b3965 0 0.035em,
-      #5d6a94 0.035em 0.05em,
-      #22305e 0.05em 0.095em,
-      #7682a8 0.095em 0.108em,
-      #35436f 0.108em 0.15em
-    ),
-    linear-gradient(#a2acf8, #a2acf8);
-  -webkit-background-clip: text, border-box;
-  background-clip: text, border-box;
-  font:
-    700 1.1em/0.91 'Cabin Sketch',
-    cursive;
-  color: transparent;
-  -webkit-text-stroke: 0.012em #2b3965;
-  text-transform: uppercase;
-  transform: rotate(-4deg);
-}
 /* Crumpled paper */
-.scrap:nth-of-type(8n + 7) {
+.scrap:nth-of-type(8n + 6) {
   background: url('../art/crumpled.svg') 0 0/100% 100%;
   font:
     700 0.9em/1.11 'Zen Maru Gothic',
     sans-serif;
+  text-transform: uppercase;
   clip-path: polygon(
     3% 7%,
     22% 2%,
@@ -161,27 +141,65 @@
     5% 48%,
     0 27%
   );
+  transform: rotate(-4deg);
+}
+/* Ink brush on pink paper */
+.scrap:nth-of-type(8n + 7) {
+  background: #f9a9bd;
+  min-width: 0.36em;
+  padding: 0 0.05em 0.06em;
+  font:
+    400 1.8em/0.62 'East Sea Dokdo',
+    cursive;
   transform: rotate(3deg) translateY(0.03em);
 }
-/* Graffiti */
+/* A strip of washi tape, with waves and torn ends */
 .scrap:nth-of-type(8n + 8) {
-  background: #8fd9bd;
+  min-width: 0.72em;
+  padding: 0.12em 0.08em 0.15em;
+  background: url('../art/washi.svg') 0 0/0.59em;
   font:
-    400 0.94em/1.06 'Permanent Marker',
-    cursive;
-  -webkit-text-stroke: 0.13em var(--paper);
-  paint-order: stroke fill;
-  padding-right: 0.2em;
-  transform: rotate(-5deg);
+    700 1.04em/0.96 'Zen Maru Gothic',
+    sans-serif;
+  clip-path: polygon(
+    0% 4%,
+    7% 0%,
+    14% 4%,
+    21% 0%,
+    29% 4%,
+    36% 0%,
+    43% 4%,
+    50% 0%,
+    57% 4%,
+    64% 0%,
+    71% 4%,
+    79% 0%,
+    86% 4%,
+    93% 0%,
+    100% 4%,
+    100% 96%,
+    93% 100%,
+    86% 96%,
+    79% 100%,
+    71% 96%,
+    64% 100%,
+    57% 96%,
+    50% 100%,
+    43% 96%,
+    36% 100%,
+    29% 96%,
+    21% 100%,
+    14% 96%,
+    7% 100%,
+    0% 96%
+  );
+  transform: rotate(-4deg);
 }
-/* Typewriter on grid paper */
+/* Handwriting on yellow paper */
 .scrap:nth-of-type(8n + 9) {
-  background:
-    linear-gradient(#fff0bd 0.03em, transparent 0) 0 0.07em/100% 0.17em,
-    linear-gradient(90deg, #fff0bd 0.03em, transparent 0) 0.07em 0/0.17em 100%,
-    var(--sun);
+  background: var(--sun);
   font:
-    700 1em/1 'Courier New',
-    monospace;
+    700 1.14em/0.88 'Dancing Script',
+    cursive;
   transform: rotate(5deg);
 }
