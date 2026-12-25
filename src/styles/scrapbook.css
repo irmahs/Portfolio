@@ -59,12 +59,32 @@
   transform: rotate(5deg) translateY(-0.04em);
   clip-path: polygon(0 3%, 60% 6%, 100% 0, 96% 50%, 100% 95%, 55% 100%, 5% 96%, 4% 50%);
 }
+/* Crumpled paper */
 .scrap:nth-of-type(8n + 6) {
-  background: #e3c899;
+  background: url('../art/crumpled.svg') 0 0/100% 100%;
   font:
     700 0.86em/1.16 'Zen Maru Gothic',
     sans-serif;
   text-transform: uppercase;
+  clip-path: polygon(
+    3% 7%,
+    22% 2%,
+    41% 6%,
+    63% 0,
+    80% 5%,
+    98% 3%,
+    95% 24%,
+    100% 43%,
+    96% 66%,
+    99% 93%,
+    76% 97%,
+    57% 93%,
+    33% 100%,
+    4% 95%,
+    0 70%,
+    5% 48%,
+    0 27%
+  );
   transform: rotate(-4deg);
 }
 /* Washi paper, with waves */
@@ -72,12 +92,16 @@
   background: url('../art/washi.svg') 0 0/0.62em;
   transform: rotate(3deg) translateY(0.03em);
 }
+/* Graffiti on a brick wall */
 .scrap:nth-of-type(8n + 8) {
-  background: #c23a2b;
-  color: var(--paper);
+  background: url('../art/bricks.svg') 0 0/0.66em;
+  color: var(--sun);
   font:
-    700 1em/1 'Courier New',
-    monospace;
+    400 1em/1 'Sedgwick Ave Display',
+    cursive;
+  -webkit-text-stroke: 0.13em var(--ink);
+  paint-order: stroke fill;
+  padding-right: 0.2em;
   transform: rotate(-5deg);
 }
 /* Handwriting on a lined page */
