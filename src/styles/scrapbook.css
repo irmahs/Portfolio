@@ -29,13 +29,22 @@
   content: attr(data-letter);
 }
 /* Eight kinds of paper, in turn */
-/* Medieval: a decorated first letter on gold */
+/* Medieval: a framed first letter in brown ink on parchment, filled with leaves */
 .scrap:nth-of-type(8n + 2) {
-  min-width: 0.76em;
-  background: url('../art/illuminated.svg') 0 0/100% 100%;
+  min-width: 1.16em;
+  padding: 0.09em 0.05em 0.21em 0;
+  background:
+    url('../art/leaves.svg') 0 0/100% 100%,
+    url('../art/illuminated.svg') 0 0/100% 100%;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  color: transparent;
   font:
-    400 1.05em/0.95 'Uncial Antiqua',
+    400 1.05em/0.9 'Uncial Antiqua',
     serif;
+  -webkit-text-stroke: 0.032em #4a1512;
+  clip-path: polygon(2% 3%, 52% 0, 98% 2%, 100% 58%, 98% 98%, 42% 100%, 1% 97%, 0 45%);
+  transform: rotate(-4deg);
 }
 /* Calligraphy in white ink */
 .scrap:nth-of-type(8n + 3) {
