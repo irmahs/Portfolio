@@ -22,7 +22,7 @@ export const jobs: Job[] = [
     },
     from: { en: 'Aug 2025', fr: 'Août 2025' },
     to: { en: 'Apr 2026', fr: 'Avril 2026' },
-    scene: 'strasbourg',
+    scene: 'european-parliament',
     tilt: -4,
     color: '#f9b8a8',
     points: [
@@ -46,7 +46,7 @@ export const jobs: Job[] = [
     role: { en: 'Software engineer, apprenticeship', fr: 'Ingénieure logiciel, en alternance' },
     from: { en: 'Sep 2022', fr: 'Sept. 2022' },
     to: { en: 'Oct 2024', fr: 'Oct. 2024' },
-    scene: 'bordeaux',
+    scene: 'gradignan',
     tilt: 3,
     color: '#c9d6fa',
     points: [
