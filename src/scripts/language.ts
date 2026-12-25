@@ -1,7 +1,7 @@
 import { calm, find, findAll, root } from './page';
 
 const EASE = 'cubic-bezier(.2,0,0,1)';
-const button = find<HTMLButtonElement>('.language');
+const button = find('.language');
 
 let french = root.classList.contains('to-fr');
 let timer = 0;
@@ -9,7 +9,6 @@ let timer = 0;
 /** Everything CSS cannot swap by itself: the page's language, and the text in attributes. */
 function translate() {
   root.lang = french ? 'fr' : 'en';
-  root.classList.toggle('is-fr', french);
   for (const element of findAll('[data-translate]')) {
     element.setAttribute(element.dataset.translate!, (french ? element.dataset.fr : element.dataset.en)!);
   }
