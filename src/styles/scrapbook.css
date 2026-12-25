@@ -42,7 +42,7 @@
   font:
     400 1.05em/0.9 'Uncial Antiqua',
     serif;
-  -webkit-text-stroke: 0.032em #4a1512;
+  -webkit-text-stroke: 0.032em var(--ink);
   clip-path: polygon(2% 3%, 52% 0, 98% 2%, 100% 58%, 98% 98%, 42% 100%, 1% 97%, 0 45%);
   transform: rotate(-4deg);
 }
@@ -61,8 +61,8 @@
 /* Grid paper */
 .scrap:nth-of-type(8n + 4) {
   background:
-    linear-gradient(#a9c4ee 0.03em, transparent 0) 0 0.07em/100% 0.17em,
-    linear-gradient(90deg, #a9c4ee 0.03em, transparent 0) 0.07em 0/0.17em 100%,
+    linear-gradient(#b4c3f2 0.03em, transparent 0) 0 0.07em/100% 0.17em,
+    linear-gradient(90deg, #b4c3f2 0.03em, transparent 0) 0.07em 0/0.17em 100%,
     var(--paper);
   font:
     700 1em/1 'Courier New',
@@ -77,8 +77,8 @@
   margin-inline: -0.02em -0.03em;
   padding: 0.08em 0.1em 0.06em;
   background:
-    linear-gradient(315deg, #fffbd0 0.1em, #e3c53a 0.17em, transparent 0.34em),
-    linear-gradient(#f3da55, #ffec7d 28%, #ffe968);
+    linear-gradient(315deg, #fff0bd 0.1em, #e2b437 0.17em, transparent 0.34em),
+    linear-gradient(#f3c94c, #fcd968 28%, var(--sun));
   font:
     700 0.94em/1.06 'Comic Sans MS',
     'Comic Relief',
@@ -121,11 +121,11 @@
   background:
     repeating-linear-gradient(
       118deg,
-      #3b3d46 0 0.035em,
-      #6d6f79 0.035em 0.05em,
-      #2f3139 0.05em 0.095em,
-      #7d7f88 0.095em 0.108em,
-      #444650 0.108em 0.15em
+      #2b3965 0 0.035em,
+      #5d6a94 0.035em 0.05em,
+      #22305e 0.05em 0.095em,
+      #7682a8 0.095em 0.108em,
+      #35436f 0.108em 0.15em
     ),
     url('../art/crumpled.svg') 0 0/100% 100%;
   -webkit-background-clip: text, border-box;
@@ -134,7 +134,7 @@
     700 1.1em/0.91 'Cabin Sketch',
     cursive;
   color: transparent;
-  -webkit-text-stroke: 0.012em #3b3d46;
+  -webkit-text-stroke: 0.012em #2b3965;
   text-transform: uppercase;
   clip-path: polygon(
     3% 7%,
@@ -182,8 +182,8 @@
 /* Handwriting on a lined page */
 .scrap:nth-of-type(8n + 9) {
   background:
-    linear-gradient(90deg, transparent 0.1em, #ee9a94 0.1em 0.13em, transparent 0.13em),
-    repeating-linear-gradient(#fffbea 0 0.2em, #b9c8f5 0.2em 0.23em);
+    linear-gradient(90deg, transparent 0.1em, #ef8168 0.1em 0.13em, transparent 0.13em),
+    repeating-linear-gradient(var(--paper) 0 0.2em, #b4c3f2 0.2em 0.23em);
   font:
     700 1.14em/0.88 'Dancing Script',
     cursive;
