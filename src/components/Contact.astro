@@ -1,0 +1,68 @@
+---
+/** The past, present and future cards, then how to get in touch. */
+import '../styles/contact.css';
+import { cv, cvLabel, links } from '../data/site';
+import { attr } from '../data/text';
+import Art from './Art.astro';
+import T from './T.astro';
+
+const cards = [
+  { art: 'past', label: { en: 'The past', fr: 'Le passé' } },
+  { art: 'present', label: { en: 'The present', fr: 'Le présent' } },
+  {
+    art: 'future',
+    label: { en: 'The future: maybe it’s you?', fr: 'Le futur\u00a0: peut-être que c’est vous\u00a0?' },
+  },
+];
+---
+
+<section id="contact" class="contact">
+  <h2 class="serif">
+    <T text={{ en: 'Where next?', fr: 'Et ensuite\u00a0?' }} />
+  </h2>
+  <div class="deck">
+    {cards.map(({ art, label }, i) => (
+      <div class={`card card-${i + 1}`}>
+        <div>
+          <div>
+            <Art name="cards/back" />
+          </div>
+          <div role="img" {...attr('aria-label', label)}>
+            <Art name={`cards/${art}`} />
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="goodbye">
+    <div class="message">
+      <p class="serif">
+        <T
+          text={{
+            en: 'Instead of sending a paper airplane, just send me an email. It’s way faster.',
+            fr: 'Au lieu d’envoyer un avion en papier, envoyez-moi un <span class="nowrap">e-mail</span>. C’est bien plus rapide.',
+          }}
+        />
+      </p>
+      <div class="links">
+        <a
+          class="icon-link email"
+          href={links.email}
+          {...attr('aria-label', { en: 'Send me an email', fr: 'M’envoyer un e-mail' })}
+        >
+          <Art name="icons/email" />
+        </a>
+        <a class="icon-link" href={links.linkedin} aria-label="LinkedIn">
+          <Art name="icons/linkedin" />
+        </a>
+        <a class="icon-link" href={links.github} aria-label="GitHub">
+          <Art name="icons/github" />
+        </a>
+        <a class="cv" {...attr('href', cv)}>
+          <T text={cvLabel} />
+        </a>
+      </div>
+    </div>
+    <Art name="airplane" class="airplane" />
+  </div>
+</section>
