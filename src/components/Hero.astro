@@ -6,6 +6,7 @@ import { cities } from '../data/trip';
 import Art from './Art.astro';
 import LanguageToggle from './LanguageToggle.astro';
 import Scene from './Scene.astro';
+import Scrapbook from './Scrapbook.astro';
 import T from './T.astro';
 import Track from './Track.astro';
 import Unfold from './Unfold.astro';
@@ -18,15 +19,13 @@ import Unfold from './Unfold.astro';
       <h1 class="serif rise">{name}</h1>
       <div class="pitch">
         <p class="serif rise">
-          <T
-            text={{
-              en: 'Full-stack creative software engineer.',
-              fr: 'Développeuse <span class="nowrap">full-stack</span> créative.',
-            }}
-          />
-        </p>
-        <p class="rise">
-          <T text={{ en: 'Here’s the whole trip so far.', fr: 'Voici tout le voyage jusqu’ici.' }} />
+          <span class="en" lang="en">
+            Full-stack <Scrapbook word="creative" /> software engineer based in Paris.
+          </span>
+          <span class="fr" lang="fr">
+            Développeuse <span class="nowrap">full-stack</span> <Scrapbook word="créative" />{' '}
+            <span class="nowrap">basée à Paris.</span>
+          </span>
         </p>
         <div class="buttons rise">
           <a class="btn dark" href="#contact" data-contact>
