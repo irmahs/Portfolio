@@ -46,10 +46,9 @@
   clip-path: polygon(2% 3%, 52% 0, 98% 2%, 100% 58%, 98% 98%, 42% 100%, 1% 97%, 0 45%);
   transform: rotate(-4deg);
 }
-/* Calligraphy in white ink */
+/* Calligraphy */
 .scrap:nth-of-type(8n + 3) {
-  background: var(--ink);
-  color: var(--paper);
+  background: #8fd9bd;
   font:
     400 0.96em/1.04 'Pinyon Script',
     cursive;
@@ -157,9 +156,9 @@
   );
   transform: rotate(-4deg);
 }
-/* Ink brush on mint paper */
+/* Ink brush on blue paper */
 .scrap:nth-of-type(8n + 7) {
-  background: #8fd9bd;
+  background: #b4c3f2;
   min-width: 0.36em;
   padding: 0 0.05em 0.06em;
   font:
@@ -167,21 +166,20 @@
     cursive;
   transform: rotate(3deg) translateY(0.03em);
 }
-/* Graffiti on a brick wall */
+/* Graffiti on washi paper, with waves */
 .scrap:nth-of-type(8n + 8) {
-  background: url('../art/bricks.svg') 0 0/0.66em;
-  color: var(--sun);
+  background: url('../art/washi.svg') 0 0/0.62em;
   font:
     400 0.94em/1.06 'Permanent Marker',
     cursive;
-  -webkit-text-stroke: 0.13em var(--ink);
+  -webkit-text-stroke: 0.13em var(--paper);
   paint-order: stroke fill;
   padding-right: 0.2em;
   transform: rotate(-5deg);
 }
-/* Handwriting on blue paper */
+/* Handwriting on pink paper */
 .scrap:nth-of-type(8n + 9) {
-  background: #b4c3f2;
+  background: #f9a9bd;
   font:
     700 1.14em/0.88 'Dancing Script',
     cursive;
