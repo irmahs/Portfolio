@@ -74,10 +74,13 @@ function snow() {
 
   function fit() {
     const sharpness = Math.min(devicePixelRatio, 2);
+    const sameWidth = innerWidth === width;
     [width, height] = [innerWidth, innerHeight];
     canvas.width = width * sharpness;
     canvas.height = height * sharpness;
     context.setTransform(sharpness, 0, 0, sharpness, 0, 0);
+    // Phones change the height of the window while scrolling: only a new width starts the snow again.
+    if (sameWidth) return;
     const count = Math.min(MOST, Math.round((width * height) / SPACE));
     flakes = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
@@ -116,8 +119,7 @@ function snow() {
   }
 
   fit();
-  // Phones change the height of the window while scrolling: only a new width starts the snow again.
-  addEventListener('resize', () => innerWidth !== width && fit());
+  addEventListener('resize', fit);
   requestAnimationFrame(fall);
 }
 

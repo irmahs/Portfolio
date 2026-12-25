@@ -80,6 +80,10 @@ h2 {
 .nowrap {
   white-space: nowrap;
 }
+.btn:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
 .btn.dark {
   background: var(--ink);
   color: var(--paper);
