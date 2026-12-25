@@ -28,15 +28,26 @@
 .scrap::before {
   content: attr(data-letter);
 }
-/* Eight kinds of paper, in turn. The first is the plain yellow one above. */
+/* Eight kinds of paper, in turn */
+/* Medieval: a decorated first letter on gold */
+.scrap:nth-of-type(8n + 2) {
+  min-width: 0.76em;
+  background: url('../art/illuminated.svg') 0 0/100% 100%;
+  font:
+    400 1.05em/0.95 'Uncial Antiqua',
+    serif;
+}
+/* Calligraphy in white ink */
 .scrap:nth-of-type(8n + 3) {
   background: var(--ink);
   color: var(--paper);
   font:
-    700 0.86em/1.16 'Zen Maru Gothic',
-    sans-serif;
+    400 0.96em/1.04 'Pinyon Script',
+    cursive;
+  -webkit-text-stroke: 0.02em;
   text-transform: uppercase;
-  transform: rotate(4deg) translateY(0.04em);
+  padding: 0.1em 0.2em 0.08em 0.12em;
+  transform: rotate(4deg) translateY(-0.03em);
 }
 /* Grid paper */
 .scrap:nth-of-type(8n + 4) {
@@ -100,9 +111,14 @@
   );
   transform: rotate(-4deg);
 }
-/* Washi paper, with waves */
+/* Ink brush on washi paper */
 .scrap:nth-of-type(8n + 7) {
-  background: url('../art/washi.svg') 0 0/0.62em;
+  background: url('../art/washi.svg') 0 0/0.344em;
+  min-width: 0.36em;
+  padding: 0 0.05em 0.06em;
+  font:
+    400 1.8em/0.62 'East Sea Dokdo',
+    cursive;
   transform: rotate(3deg) translateY(0.03em);
 }
 /* Graffiti on a brick wall */
