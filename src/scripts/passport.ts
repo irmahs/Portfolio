@@ -9,13 +9,14 @@ const stamps = findAll('.stamp-grid button');
 function press(page: HTMLElement) {
   if (calm) return;
   const hand = find('.hand-stamp', page);
-  gsap.killTweensOf(hand);
+  const ink = find('.visa-stamp', page);
+  gsap.killTweensOf([hand, ink]);
   gsap
     .timeline()
     .set(hand, { opacity: 0, y: -90 })
     .to(hand, { opacity: 1, duration: 0.12, ease: curve(0.4, 0, 0.2, 1) }, 0)
     .to(hand, { y: 0, duration: 0.3, ease: curve(0.4, 0, 0.2, 1) }, 0)
-    .fromTo(find('.visa-stamp', page), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.3)
+    .fromTo(ink, { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.3)
     .to(hand, { opacity: 0, y: -110, duration: 0.38, ease: curve(0.2, 0, 0, 1) }, 0.42);
 }
 

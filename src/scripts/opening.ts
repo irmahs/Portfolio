@@ -17,7 +17,7 @@ const unfold = find('.unfold');
 /** How far the paper has to move down to cover the map. */
 const distanceToMap = () =>
   map.getBoundingClientRect().top -
-  hero.getBoundingClientRect().top +
+  unfold.getBoundingClientRect().top +
   (map.offsetHeight - unfold.offsetHeight) / 2;
 
 function open() {
