@@ -1,9 +1,10 @@
 ---
 /** Every city's drawing, once, for Scene.astro to use. */
+import { jobs } from '../data/jobs';
 import { cities } from '../data/trip';
 import Art from './Art.astro';
 
-const scenes = new Set(cities.map(({ scene }) => scene));
+const scenes = new Set([...cities, ...jobs].map(({ scene }) => scene));
 ---
 
 <svg aria-hidden="true" width="0" height="0" style="position: absolute">

@@ -1,0 +1,86 @@
+.ticket {
+  --stub: clamp(300px, 31vw, 440px);
+  display: flex;
+  background: linear-gradient(90deg, transparent 0 50%, rgba(34, 48, 94, 0.04) 50%), var(--color);
+  -webkit-mask:
+    radial-gradient(circle 17px at var(--stub) 0, #0000 98%, #000) top/100% 51% no-repeat,
+    radial-gradient(circle 17px at var(--stub) 100%, #0000 98%, #000) bottom/100% 51% no-repeat;
+}
+.ticket-stub {
+  flex: 0 0 var(--stub);
+  box-sizing: border-box;
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-right: 3px dashed currentColor;
+}
+.ticket-body {
+  padding: 38px clamp(24px, 4vw, 56px);
+}
+.ticket li {
+  text-wrap: pretty;
+}
+.jobs {
+  background: #fff1c2;
+}
+.tickets {
+  display: grid;
+  gap: 20px;
+}
+.dates {
+  margin: 0;
+  font-size: clamp(25px, 2.2vw, 33px);
+  line-height: 1.12;
+  white-space: nowrap;
+}
+.dates svg {
+  display: block;
+  width: 52px;
+  height: 21px;
+  margin: 9px 0;
+}
+.ticket h3 {
+  margin: 0 0 4px;
+  font-size: clamp(26px, 2.2vw, 32px);
+  line-height: 1.2;
+}
+.ticket .role {
+  margin-bottom: 14px;
+}
+.ticket .points {
+  margin: 0 0 18px;
+  max-width: 680px;
+}
+.ticket .chips li {
+  background: var(--paper);
+  color: inherit;
+}
+@media (max-width: 820px) {
+  .ticket {
+    flex-direction: column;
+    -webkit-mask: none;
+  }
+  .ticket-stub {
+    flex: none;
+    border-right: 0;
+    border-bottom: 3px dashed currentColor;
+  }
+}
+.stamp {
+  flex: 0 0 auto;
+  width: 132px;
+  height: 180px;
+  box-sizing: border-box;
+  padding: 13px;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 3.8px, var(--paper) 4.3px) -6px -6px/12px 12px,
+    linear-gradient(var(--paper), var(--paper)) 50% / calc(100% - 12px) calc(100% - 12px) no-repeat;
+  filter: drop-shadow(0 6px 8px rgba(34, 48, 94, 0.24));
+}
+.stamp > span {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}

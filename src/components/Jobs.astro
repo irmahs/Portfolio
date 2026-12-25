@@ -1,0 +1,47 @@
+---
+import '../styles/jobs.css';
+import { jobs } from '../data/jobs';
+import { attr } from '../data/text';
+import Art from './Art.astro';
+import Chips from './Chips.astro';
+import Scene from './Scene.astro';
+import T from './T.astro';
+---
+
+<section class="section jobs">
+  <h2 class="serif">
+    <T text={{ en: 'What I’ve worked on', fr: 'Mes expériences' }} />
+  </h2>
+  <div class="tickets">
+    {jobs.map((job) => (
+      <article class="ticket" style={`--color:${job.color}`}>
+        <div class="ticket-stub">
+          <span class="stamp" aria-hidden="true" style={`transform:rotate(${job.tilt}deg)`}>
+            <span>
+              <Scene name={job.scene} />
+            </span>
+          </span>
+          <p class="serif dates">
+            <T text={job.from} />
+            <Art name="arrow" role="img" {...attr('aria-label', { en: 'to', fr: 'à' })} />
+            <T text={job.to} />
+          </p>
+        </div>
+        <div class="ticket-body">
+          <h3 class="serif">{job.company}</h3>
+          <p class="role">
+            <T text={job.role} />
+          </p>
+          <ul class="points">
+            {job.points.map((point) => (
+              <li>
+                <T text={point} />
+              </li>
+            ))}
+          </ul>
+          <Chips items={job.technology} />
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
