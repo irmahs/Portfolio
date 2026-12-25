@@ -1,7 +1,9 @@
 import type { Text } from './text';
 
 export const name = 'Irma Houver Sing';
-export const description = 'Selected projects.';
+/** Shown by search engines and in link previews. */
+export const description =
+  'Full-stack creative software engineer. Here’s the whole trip so far, from Phnom Penh to Paris.';
 
 export const cv: Text = {
   en: 'https://irmahs.dev/cv/Irma_Houver_Sing_CV.pdf',
