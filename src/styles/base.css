@@ -1,0 +1,124 @@
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+a:hover {
+  color: #c23a2b;
+}
+.serif {
+  font-family: 'Zen Antique Soft', 'Hoefler Text', serif;
+  font-weight: 400;
+}
+.section {
+  padding: clamp(64px, 8vw, 120px) clamp(20px, 5.5vw, 84px);
+}
+.section p {
+  text-wrap: pretty;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 24px;
+  text-decoration: none;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  font:
+    700 17px 'Zen Maru Gothic',
+    sans-serif;
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+}
+html,
+body {
+  background: #22305e;
+}
+.fr {
+  display: none;
+}
+.is-fr .fr {
+  display: inline;
+}
+.is-fr .en {
+  display: none;
+}
+.en,
+.fr {
+  transition:
+    opacity 0.26s cubic-bezier(0.2, 0, 0, 1),
+    filter 0.26s cubic-bezier(0.2, 0, 0, 1);
+}
+.switching .en,
+.switching .fr {
+  opacity: 0;
+  filter: blur(4px);
+  transition-duration: 0.16s;
+}
+main {
+  color: #22305e;
+  font:
+    500 18px/1.6 'Zen Maru Gothic',
+    'Hiragino Maru Gothic ProN',
+    sans-serif;
+  background: linear-gradient(#fffdf6, #fffdf6) 0 0/100% calc(100% - 60px) no-repeat;
+  overflow: clip;
+}
+img {
+  height: auto;
+}
+h2 {
+  margin: 0 0 40px;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.05;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.btn {
+  background: #fbd45c;
+  color: #22305e;
+}
+.btn.dark {
+  background: #22305e;
+  color: #fffdf6;
+}
+.role {
+  margin: 0;
+  font-weight: 700;
+}
+.points {
+  padding-left: 20px;
+}
+.points li {
+  margin: 0 0 9px;
+  padding-left: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .en,
+  .fr {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips li {
+  background: #22305e;
+  color: #fffdf6;
+  padding: 5px 14px 6px;
+  font-size: 17px;
+  font-weight: 700;
+}

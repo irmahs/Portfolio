@@ -1,0 +1,27 @@
+---
+import '@fontsource/zen-antique-soft/latin-400.css';
+import '@fontsource/zen-maru-gothic/latin-500.css';
+import '@fontsource/zen-maru-gothic/latin-700.css';
+import '../styles/base.css';
+import { description, name } from '../data/site';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={description} />
+    <script is:inline>
+      // Before anything is drawn, so a visitor who chose French never sees the page in English first.
+      if (localStorage.getItem('lang') === 'fr') document.documentElement.classList.add('is-fr', 'to-fr');
+    </script>
+  </head>
+  <body>
+    <main></main>
+  </body>
+</html>
