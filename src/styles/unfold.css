@@ -18,7 +18,7 @@
   position: absolute;
   left: 0;
   top: 50%;
-  width: 100%;
+  width: var(--mw);
   aspect-ratio: 1;
   perspective: 3600px;
 }
@@ -34,7 +34,7 @@
 }
 .sheet-front {
   inset: 0;
-  background: #fffdf6;
+  background: var(--paper);
   clip-path: polygon(50% -3px, calc(100% + 3px) 50%, 50% calc(100% + 3px), -3px 50%);
 }
 .unfold .creases {
@@ -82,23 +82,16 @@
 .face {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
 }
 .face {
   backface-visibility: hidden;
 }
 .flap {
+  transform-style: preserve-3d;
   transform: rotate3d(var(--axis), calc(var(--turn) * var(--fold, 0)));
 }
 @media (max-width: 820px) {
   .unfold {
-    height: 100vh;
-  }
-  .sheet {
-    width: 1240px;
-  }
-  .unfold {
     position: fixed;
-    height: auto;
   }
 }

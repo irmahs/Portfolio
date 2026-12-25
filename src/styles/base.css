@@ -1,3 +1,10 @@
+:root {
+  --ink: #22305e;
+  --paper: #fffdf6;
+  --sun: #fbd45c;
+  /** The space left and right of the page. */
+  --gutter: clamp(20px, 5.5vw, 84px);
+}
 body {
   margin: 0;
 }
@@ -12,7 +19,7 @@ a:hover {
   font-weight: 400;
 }
 .section {
-  padding: clamp(64px, 8vw, 120px) clamp(20px, 5.5vw, 84px);
+  padding: clamp(64px, 8vw, 120px) var(--gutter);
 }
 .section p {
   text-wrap: pretty;
@@ -23,25 +30,22 @@ a:hover {
   min-height: 50px;
   padding: 0 24px;
   text-decoration: none;
-  font-weight: 700;
-  border: 0;
-  cursor: pointer;
   font:
     700 17px 'Zen Maru Gothic',
     sans-serif;
   clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+  background: var(--sun);
 }
-html,
-body {
-  background: #22305e;
+html {
+  background: var(--ink);
 }
 .fr {
   display: none;
 }
-.is-fr .fr {
+:root[lang='fr'] .fr {
   display: inline;
 }
-.is-fr .en {
+:root[lang='fr'] .en {
   display: none;
 }
 .en,
@@ -57,12 +61,12 @@ body {
   transition-duration: 0.16s;
 }
 main {
-  color: #22305e;
+  color: var(--ink);
   font:
     500 18px/1.6 'Zen Maru Gothic',
     'Hiragino Maru Gothic ProN',
     sans-serif;
-  background: linear-gradient(#fffdf6, #fffdf6) 0 0/100% calc(100% - 60px) no-repeat;
+  background: linear-gradient(var(--paper), var(--paper)) 0 0/100% calc(100% - 60px) no-repeat;
   overflow: clip;
 }
 img {
@@ -76,13 +80,9 @@ h2 {
 .nowrap {
   white-space: nowrap;
 }
-.btn {
-  background: #fbd45c;
-  color: #22305e;
-}
 .btn.dark {
-  background: #22305e;
-  color: #fffdf6;
+  background: var(--ink);
+  color: var(--paper);
 }
 .role {
   margin: 0;
@@ -96,13 +96,9 @@ h2 {
   padding-left: 4px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .en,
-  .fr {
-    transition: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  ::before,
+  ::after {
     animation: none !important;
     transition: none !important;
   }
@@ -116,8 +112,8 @@ h2 {
   gap: 8px;
 }
 .chips li {
-  background: #22305e;
-  color: #fffdf6;
+  background: var(--ink);
+  color: var(--paper);
   padding: 5px 14px 6px;
   font-size: 17px;
   font-weight: 700;

@@ -14,7 +14,6 @@ let busyUntil = 0;
 function show(city: number) {
   current = city;
   panels.forEach((panel, i) => {
-    panel.classList.toggle('on', i === city);
     panel.classList.toggle('raised', i === city);
     buttons[i].setAttribute('aria-expanded', String(i === city));
     stops[i].hidden = i !== city;
@@ -28,7 +27,7 @@ function show(city: number) {
 function progress() {
   const down = pin.offsetHeight - hero.offsetHeight;
   if (down > 50) {
-    const top = Math.min(0, innerHeight - 700);
+    const top = parseFloat(getComputedStyle(hero).top);
     return { down, side: 0, at: (top - pin.getBoundingClientRect().top) / down };
   }
   const side = box.scrollWidth - box.clientWidth;
@@ -55,15 +54,6 @@ function pick(city: number) {
   }
 }
 
-let waiting = false;
-const onScroll = () => {
-  if (waiting) return;
-  waiting = true;
-  requestAnimationFrame(() => {
-    waiting = false;
-    follow();
-  });
-};
-addEventListener('scroll', onScroll, { passive: true });
-box.addEventListener('scroll', onScroll, { passive: true });
+addEventListener('scroll', follow);
+box.addEventListener('scroll', follow);
 buttons.forEach((button, i) => button.addEventListener('click', () => pick(i)));

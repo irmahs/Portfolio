@@ -7,16 +7,18 @@ import { calm, find, findAll } from './page';
  */
 const section = find('.contact');
 const last = find('.card-3');
-const airplane = find('.airplane');
-const flyer = find<SVGGElement>('.flyer');
+const airplane = find<SVGSVGElement>('.airplane');
+const flyer = find('.flyer');
 const trail = find('.trail');
 const faces = findAll('.card > div');
 
+/** The point the airplane turns around, in the units of src/art/airplane.svg. */
+const PIVOT = { x: 410, y: 169 };
 const CARD = curve(0.4, 0.1, 0.2, 1);
 const FLY = curve(0.2, 0.7, 0.3, 1);
 
 let open = false;
-let now: gsap.core.Animation | undefined;
+let now: gsap.core.Timeline | undefined;
 
 function faceDown() {
   now?.kill();
@@ -30,9 +32,10 @@ function play() {
   // The paper airplane flies out of the last card, wherever that card is on this screen.
   const from = last.getBoundingClientRect();
   const to = airplane.getBoundingClientRect();
-  const scale = to.width / 580 || 1;
-  const x = (from.left + from.width / 2 - to.left) / scale - 430;
-  const y = (from.top + from.height * 0.72 - to.top) / scale - 129;
+  const box = airplane.viewBox.baseVal;
+  const scale = to.width / box.width || 1;
+  const x = (from.left + from.width / 2 - to.left) / scale + box.x - PIVOT.x;
+  const y = (from.top + from.height * 0.72 - to.top) / scale + box.y - PIVOT.y;
 
   now = gsap
     .timeline()
@@ -59,7 +62,7 @@ function play() {
     .addLabel('last card', 2.3)
     .set(last, { cursor: '' }, 'last card')
     .to(faces[2], { rotationY: 180, duration: 0.6, ease: CARD }, 'last card')
-    .set(flyer, { x, y, rotation: 0, scale: 0.4, svgOrigin: '410 169' }, 'last card')
+    .set(flyer, { x, y, rotation: 0, scale: 0.4, svgOrigin: `${PIVOT.x} ${PIVOT.y}` }, 'last card')
     .to(flyer, { opacity: 1, duration: 0.19, ease: FLY }, 'last card+=0.45')
     .to(
       flyer,
@@ -95,7 +98,7 @@ find('[data-contact]').addEventListener('click', (event) => {
 if (!calm) {
   faceDown();
   last.addEventListener('click', () => {
-    if (now instanceof gsap.core.Timeline && now.time() < now.labels['last card']) now.play('last card');
+    if (now && now.time() < now.labels['last card']) now.play('last card');
   });
   const seen = new IntersectionObserver(
     (entries) => {

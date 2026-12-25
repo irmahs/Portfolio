@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 40 580 310">
+<path class="trail" d="M-20 330C90 350 180 300 190 220S90 130 96 220S230 330 330 250" fill="none" stroke="#A9BDF3" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>
+<g class="flyer">
+<g class="glider">
+<path d="M530 60L290 172L372 206Z" fill="#FFFDF6"/>
+<path d="M530 60L372 206L380 278Z" fill="#C9D6FA"/>
+<path d="M530 60L380 278L418 226Z" fill="#8FA5E4"/>
+<path d="M530 60L402 220L486 262Z" fill="#FFFDF6"/>
+</g>
+</g>
+</svg>

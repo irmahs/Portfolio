@@ -52,7 +52,7 @@ const paper = () =>
         context.beginPath();
         context.moveTo(0, 0);
         context.lineTo(0, -long);
-        context.lineTo(side * short * Math.sin(Math.PI / 6) * 1.6, -short * 1.4);
+        context.lineTo(side * short * 0.8, -short * 1.4);
         context.closePath();
         context.fillStyle = color;
         context.fill();

@@ -1,12 +1,13 @@
 import { SETTLE, curve, gsap } from './motion';
+import { PAGE } from './opening';
 import { calm, find, findAll } from './page';
 
 /** Seconds: when the first trip starts, once the map has unfolded, and how long each one takes. */
-const START = 5;
+const START = PAGE + 1.2;
 const TRIP = 5;
 
-const panel = find('.panel');
-const trips = findAll('.panel').length;
+const panels = findAll('.panel');
+const trips = panels.length;
 
 /**
  * One trip to the next city. A vehicle is drawn in both cities, leaving one and arriving in the other,
@@ -49,7 +50,7 @@ function trip(i: number) {
     timeline
       .to(
         `${ride} .flies`,
-        { y: () => panel.offsetHeight * -0.42, duration: up, ease: curve(0.4, 0, 0.3, 1) },
+        { y: () => panels[0].offsetHeight * -0.42, duration: up, ease: curve(0.4, 0, 0.3, 1) },
         1.05,
       )
       .to(`${ride} .flies`, { y: 0, duration: down, ease: curve(0.6, 0, 0.5, 1) }, 1.05 + up)
@@ -83,4 +84,8 @@ if (!calm) {
     journey.add(trip(i), i * TRIP);
     if (i > 0) journey.add(sparkle(i), i * TRIP - 0.12);
   }
+  // Nothing drives while the map is out of view.
+  new IntersectionObserver((entries) => {
+    journey.paused(!entries.at(-1)!.isIntersecting);
+  }).observe(find('.map'));
 }
