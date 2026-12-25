@@ -28,7 +28,7 @@
 .scrap::before {
   content: attr(data-letter);
 }
-/* Eight kinds of paper, in turn. */
+/* Eight kinds of paper, in turn. The first is the plain yellow one above. */
 .scrap:nth-of-type(8n + 3) {
   background: var(--ink);
   color: var(--paper);
@@ -38,15 +38,24 @@
   text-transform: uppercase;
   transform: rotate(4deg) translateY(0.04em);
 }
+/* Grid paper */
 .scrap:nth-of-type(8n + 4) {
-  background: repeating-linear-gradient(#fffdf6 0 0.2em, #a9c4ee 0.2em 0.23em);
+  background:
+    linear-gradient(#a9c4ee 0.03em, transparent 0) 0 0.07em/100% 0.17em,
+    linear-gradient(90deg, #a9c4ee 0.03em, transparent 0) 0.07em 0/0.17em 100%,
+    var(--paper);
   font:
     700 1em/1 'Courier New',
     monospace;
   transform: rotate(-3deg);
 }
+/* Comic Sans, or its lookalike on devices without it */
 .scrap:nth-of-type(8n + 5) {
   background: #ef8168;
+  font:
+    700 0.94em/1.06 'Comic Sans MS',
+    'Comic Relief',
+    cursive;
   transform: rotate(5deg) translateY(-0.04em);
   clip-path: polygon(0 3%, 60% 6%, 100% 0, 96% 50%, 100% 95%, 55% 100%, 5% 96%, 4% 50%);
 }
@@ -58,8 +67,9 @@
   text-transform: uppercase;
   transform: rotate(-4deg);
 }
+/* Washi paper, with waves */
 .scrap:nth-of-type(8n + 7) {
-  background: #7fcbb0;
+  background: url('../art/washi.svg') 0 0/0.62em;
   transform: rotate(3deg) translateY(0.03em);
 }
 .scrap:nth-of-type(8n + 8) {
@@ -70,7 +80,13 @@
     monospace;
   transform: rotate(-5deg);
 }
+/* Handwriting on a lined page */
 .scrap:nth-of-type(8n + 9) {
-  background: radial-gradient(#b9c8f5 0.05em, transparent 0.055em) 0 0/0.18em 0.18em #e6ecff;
+  background:
+    linear-gradient(90deg, transparent 0.1em, #ee9a94 0.1em 0.13em, transparent 0.13em),
+    repeating-linear-gradient(#fffbea 0 0.2em, #b9c8f5 0.2em 0.23em);
+  font:
+    700 1.14em/0.88 'Dancing Script',
+    cursive;
   transform: rotate(5deg);
 }
