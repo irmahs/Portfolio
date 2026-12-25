@@ -24,6 +24,11 @@ import { description, name } from '../data/site';
     <script is:inline>
       // Before anything is drawn, so a visitor who chose French never sees the page in English first.
       if (localStorage.getItem('lang') === 'fr') document.documentElement.classList.add('is-fr', 'to-fr');
+      // The paper covers the page until the opening starts, but never for long: the page must show without it.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('waiting');
+        setTimeout(() => document.documentElement.classList.remove('waiting'), 5000);
+      }
     </script>
   </head>
   <body>
@@ -36,6 +41,8 @@ import { description, name } from '../data/site';
     </main>
     <script>
       import '../scripts/language';
+      import '../scripts/opening';
+      import '../scripts/travel';
       import '../scripts/map';
       import '../scripts/passport';
       import '../scripts/cards';

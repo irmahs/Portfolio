@@ -5,10 +5,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   perspective: 2600px;
-  transition: transform 1s cubic-bezier(0.2, 0, 0, 1);
-}
-.passport.shut {
-  transform: translateX(-25%);
 }
 .passport-left,
 .passport-right {
@@ -22,11 +18,7 @@
 .passport-left {
   transform-style: preserve-3d;
   transform-origin: 100% 50%;
-  transition: transform 1s cubic-bezier(0.2, 0, 0, 1);
   z-index: 1;
-}
-.shut .passport-left {
-  transform: rotateY(179.9deg);
 }
 .passport-inside,
 .passport-right {
@@ -167,12 +159,6 @@
   opacity: 0;
   pointer-events: none;
 }
-.passport:not(.shut) .on .visa-stamp {
-  animation: ink 0.1s 0.3s backwards;
-}
-.passport:not(.shut) .on .hand-stamp {
-  animation: hand 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
 .stamp-grid {
   position: relative;
   z-index: 1;
@@ -211,14 +197,11 @@
     transform 0.25s cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 .stamp-grid .on::before {
-  opacity: 1;
+  opacity: var(--picked, 1);
   transform: none;
 }
 .shut .stamp-grid {
   visibility: hidden;
-}
-.opening .stamp-grid .on::before {
-  animation: ink 0.2s calc(var(--d) + 0.2s) backwards;
 }
 .stamp-grid button:hover {
   transform: rotate(0deg) scale(1.03);
@@ -233,9 +216,6 @@
   overflow: visible;
   mix-blend-mode: multiply;
 }
-.opening .stamp-art {
-  animation: thump 0.24s var(--d) cubic-bezier(0.5, 0, 1, 0.6) backwards;
-}
 .passport text {
   font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
 }
@@ -246,14 +226,8 @@
   .passport {
     grid-template-columns: 1fr;
   }
-  .passport.shut {
-    transform: none;
-  }
   .passport-left {
     transform-origin: 50% 100%;
-  }
-  .shut .passport-left {
-    transform: rotateX(-179.9deg);
   }
   .passport-cover {
     transform: rotateX(180deg);
@@ -333,35 +307,5 @@
   .passport *::before {
     animation: none !important;
     transition: none !important;
-  }
-}
-@keyframes ink {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes hand {
-  0% {
-    opacity: 0;
-    transform: translateY(-90px);
-  }
-  15% {
-    opacity: 1;
-  }
-  38%,
-  52% {
-    opacity: 1;
-    transform: none;
-    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-110px);
-  }
-}
-@keyframes thump {
-  from {
-    opacity: 0;
-    transform: scale(1.5);
   }
 }

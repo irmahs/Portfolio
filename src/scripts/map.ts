@@ -2,9 +2,7 @@ import { find, findAll } from './page';
 
 const hero = find('.hero');
 const pin = find('.pin');
-const map = find('.map');
 const box = find('.mapbox');
-const unfold = find('.unfold');
 const panels = findAll('.panel');
 const buttons = findAll('.city');
 const stops = findAll('.stop');
@@ -56,20 +54,6 @@ function pick(city: number) {
     scrollBy({ top: (middle - scroll.at) * scroll.down, behavior: 'instant' });
   }
 }
-
-/** Tells the opening where the map is, so the unfolded paper lands exactly on it. */
-function aim() {
-  let y = 0;
-  for (let e: HTMLElement | null = map; e && e !== hero; e = e.offsetParent as HTMLElement | null)
-    y += e.offsetTop;
-  unfold.style.setProperty('--hb', `${hero.offsetHeight}px`);
-  unfold.style.setProperty('--dy', `${y + map.offsetHeight / 2 - unfold.offsetHeight / 2}px`);
-}
-
-aim();
-const resized = new ResizeObserver(aim);
-resized.observe(hero);
-resized.observe(find('.intro'));
 
 let waiting = false;
 const onScroll = () => {
