@@ -1,0 +1,73 @@
+---
+import '../styles/projects.css';
+import { Image } from 'astro:assets';
+import { hub, leaderboard, spoken, toolbox } from '../data/projects';
+import { attr } from '../data/text';
+import { photo } from '../data/photos';
+import Chips from './Chips.astro';
+import Passport from './Passport.astro';
+import T from './T.astro';
+---
+
+<section class="section projects">
+  <h2 class="serif">
+    <T text={{ en: 'What I’ve built', fr: 'Mes projets' }} />
+  </h2>
+  <article class="leaderboard">
+    <div class="polaroids">
+      {leaderboard.photos.map(({ image, tilt, caption }) => (
+        <figure class="polaroid" style={`--t:${tilt}deg`}>
+          <Image
+            src={photo(image)}
+            {...attr('alt', leaderboard.photo)}
+            widths={[400, 720, 1040]}
+            sizes="(max-width: 560px) 88vw, 400px"
+          />
+          <figcaption class="serif">
+            <T text={caption} />
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="leaderboard-text">
+      <div>
+        <h3 class="serif">{leaderboard.title}</h3>
+        <p class="role">
+          <T text={leaderboard.summary} />
+        </p>
+        <Chips items={leaderboard.technology} />
+        <a href={leaderboard.url}>
+          <T text={leaderboard.open} />
+        </a>
+      </div>
+      <ul class="points">
+        {leaderboard.points.map((point) => (
+          <li>
+            <T text={point} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </article>
+  <div class="hub">
+    <h3 class="serif">
+      <T text={hub.title} />
+    </h3>
+    <Chips items={hub.technology} />
+    <Passport />
+    <div class="also">
+      <p>
+        <strong>
+          <T text={{ en: 'Also in my toolbox:', fr: 'Aussi dans ma boîte à outils\u00a0:' }} />
+        </strong>{' '}
+        <T text={toolbox} />
+      </p>
+      <p>
+        <strong>
+          <T text={{ en: 'I speak', fr: 'Je parle' }} />
+        </strong>{' '}
+        <T text={spoken} />
+      </p>
+    </div>
+  </div>
+</section>

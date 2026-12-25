@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" stroke-linejoin="round">
+<path d="M120 8L232 74V198H8V74Z" fill="none" stroke="#B0501C" stroke-width="5"/>
+<path d="M120 19L223 79V189H17V79Z" fill="none" stroke="#B0501C" stroke-width="2"/>
+<g transform="translate(68 36) scale(0.52)">
+<path d="M66 66L66 42L78 30L122 30L134 42L134 66L118 66L118 50L114 46L86 46L82 50L82 66Z" fill="#D09677" stroke="#D9543F"/>
+<path d="M24 100L100 100L100 172L32 172L24 164Z" fill="#D4A084" stroke="#E0604E"/>
+<path d="M100 100L176 100L176 164L168 172L100 172Z" fill="#CB8C6A" stroke="#C94A3A"/>
+<path d="M34 62L100 62L100 104L14 104L14 84Z" fill="#E5C5B4" stroke="#F98E7C"/>
+<path d="M100 62L166 62L186 84L186 104L100 104Z" fill="#DCB29B" stroke="#EC7665"/>
+<path d="M14 104L186 104L176 111L24 111Z" fill="#C5805A" stroke="#B63F31"/>
+<path d="M88 88L112 88L118 94L118 116L112 122L88 122L82 116L82 94Z" fill="#FCF8F6" stroke="#FBE0B0"/>
+<path d="M100 88L112 88L118 94L118 116L112 122L100 122Z" fill="#F3E4DC" stroke="#EFC98A"/>
+<path d="M95 100L105 100L107 102L107 105L105 107L95 107L93 105L93 102Z" fill="#B15320" stroke="#22305E"/>
+</g>
+<text x="120" y="156" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="1.6" fill="#B0501C">TOOLS</text>
+<text x="120" y="180" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="1.6" fill="#B0501C">2026</text>
+<path d="M44 144L45.6 148.4L50 150L45.6 151.6L44 156L42.4 151.6L38 150L42.4 148.4Z" fill="#B0501C"/>
+<path d="M196 144L197.6 148.4L202 150L197.6 151.6L196 156L194.4 151.6L190 150L194.4 148.4Z" fill="#B0501C"/>
+</svg>

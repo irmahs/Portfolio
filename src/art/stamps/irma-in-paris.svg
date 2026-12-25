@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" stroke-linejoin="round">
+<path d="M22 30H218L232 44V176L218 190H22L8 176V44Z" fill="none" stroke="#C23A2B" stroke-width="5"/>
+<path d="M26 38H214L224 48V172L214 182H26L16 172V48Z" fill="none" stroke="#C23A2B" stroke-width="2"/>
+<text x="120" y="66" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="1.6" fill="#C23A2B">IRMA IN PARIS</text>
+<path d="M16 76H224" fill="none" stroke="#C23A2B" stroke-width="2"/>
+<g transform="translate(24 76) scale(0.54)">
+<path d="M16 62L58 38L58 150L16 174Z" fill="#F5DFDC" stroke="#A9DFC3"/>
+<path d="M58 38L100 60L100 172L58 150Z" fill="#EABCB6" stroke="#7CC3A1"/>
+<path d="M100 60L142 38L142 150L100 172Z" fill="#F9EAE8" stroke="#B9E7CF"/>
+<path d="M142 38L184 62L184 174L142 150Z" fill="#EEC8C4" stroke="#8BCDAE"/>
+<path d="M16 112L58 84L100 112L100 122L58 94L16 122Z" fill="#FFFFFF" stroke="#FFFDF6"/>
+<path d="M100 140L142 122L184 150L184 160L142 132L100 150Z" fill="#FFFFFF" stroke="#EAF7EF"/>
+<path d="M30 140L48 130L48 146L30 156Z" fill="#E6AEA8" stroke="#5FBE98"/>
+<path d="M152 66L172 78L172 94L152 82Z" fill="#E6AEA8" stroke="#5FBE98"/>
+<path d="M104 154L92 148L104 142L118 148Z" fill="#E09B94" stroke="#5AA585"/>
+<path d="M104 146L80 108L76 92L82 76L94 67L104 65Z" fill="#EABAB4" stroke="#F58A78"/>
+<path d="M104 146L128 108L132 92L126 76L114 67L104 65Z" fill="#E09C95" stroke="#E26A5A"/>
+<path d="M115 92L112.9 98.5L107.4 102.5L100.6 102.5L95.1 98.5L93 92L95.1 85.5L100.6 81.5L107.4 81.5L112.9 85.5Z" fill="#C33D2E" stroke="#22305E"/>
+</g>
+<text x="170" y="140" text-anchor="middle" font-size="27" font-weight="700" letter-spacing="1.6" fill="#C23A2B">2026</text>
+<path d="M150 156L151.6 160.4L156 162L151.6 163.6L150 168L148.4 163.6L144 162L148.4 160.4Z" fill="#C23A2B"/>
+<path d="M170 156L171.6 160.4L176 162L171.6 163.6L170 168L168.4 163.6L164 162L168.4 160.4Z" fill="#C23A2B"/>
+<path d="M190 156L191.6 160.4L196 162L191.6 163.6L190 168L188.4 163.6L184 162L188.4 160.4Z" fill="#C23A2B"/>
+</svg>
