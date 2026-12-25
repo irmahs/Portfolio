@@ -60,8 +60,8 @@
 /* Grid paper */
 .scrap:nth-of-type(8n + 4) {
   background:
-    linear-gradient(#b4c3f2 0.03em, transparent 0) 0 0.07em/100% 0.17em,
-    linear-gradient(90deg, #b4c3f2 0.03em, transparent 0) 0.07em 0/0.17em 100%,
+    linear-gradient(#b9c1fa 0.03em, transparent 0) 0 0.07em/100% 0.17em,
+    linear-gradient(90deg, #b9c1fa 0.03em, transparent 0) 0.07em 0/0.17em 100%,
     var(--paper);
   font:
     700 1em/1 'Courier New',
@@ -156,9 +156,9 @@
   );
   transform: rotate(-4deg);
 }
-/* Ink brush on blue paper */
+/* Ink brush on pink paper */
 .scrap:nth-of-type(8n + 7) {
-  background: #b4c3f2;
+  background: #f9a9bd;
   min-width: 0.36em;
   padding: 0 0.05em 0.06em;
   font:
@@ -177,9 +177,9 @@
   padding-right: 0.2em;
   transform: rotate(-5deg);
 }
-/* Handwriting on pink paper */
+/* Handwriting on yellow paper */
 .scrap:nth-of-type(8n + 9) {
-  background: #f9a9bd;
+  background: var(--sun);
   font:
     700 1.14em/0.88 'Dancing Script',
     cursive;
