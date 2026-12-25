@@ -1,4 +1,4 @@
-import { find, findAll } from './page';
+import { calm, find, findAll } from './page';
 
 const hero = find('.hero');
 const pin = find('.pin');
@@ -50,7 +50,7 @@ function pick(city: number) {
   const middle = (city + 0.5) / panels.length;
   if (scroll.side) {
     busyUntil = Date.now() + 800;
-    box.scrollTo({ left: scroll.side * middle, behavior: 'smooth' });
+    box.scrollTo({ left: scroll.side * middle, behavior: calm ? 'instant' : 'smooth' });
   } else if (scroll.at > -0.05 && scroll.at < 1.05) {
     scrollBy({ top: (middle - scroll.at) * scroll.down, behavior: 'instant' });
   }
