@@ -8,6 +8,8 @@ export const cv: Text = {
   fr: 'https://irmahs.dev/cv/Irma_Houver_Sing_CV_FR.pdf',
 };
 
+export const cvLabel: Text = { en: 'Download my CV', fr: 'Télécharger mon CV' };
+
 export const links = {
   email: 'mailto:irma.houversing@gmail.com',
   linkedin: 'https://www.linkedin.com/in/irma-hs/',

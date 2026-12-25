@@ -8,33 +8,34 @@ import { find, root } from './page';
 const SPIN_IN = 0;
 const UNFOLD = 0.85;
 const LAND = 2.25;
-const PAGE = 3.8;
-
-/** On a phone the map is wider than the screen, so the folded paper starts centred on the part in view. */
-const PHONE_MAP_WIDTH = 1240;
+export const PAGE = 3.8;
 
 const hero = find('.hero');
 const map = find('.map');
 const unfold = find('.unfold');
 
 /** How far the paper has to move down to cover the map. */
-function distanceToMap() {
-  let y = 0;
-  for (let e: HTMLElement | null = map; e && e !== hero; e = e.offsetParent as HTMLElement | null)
-    y += e.offsetTop;
-  return y + map.offsetHeight / 2 - unfold.offsetHeight / 2;
-}
+const distanceToMap = () =>
+  map.getBoundingClientRect().top -
+  hero.getBoundingClientRect().top +
+  (map.offsetHeight - unfold.offsetHeight) / 2;
 
 function open() {
-  const phone = matchMedia('(max-width: 820px)').matches;
+  // On a phone the map is wider than the screen: the folded paper starts centred on the part in view.
+  const [screen, paper] = [hero.offsetWidth, map.offsetWidth];
   const folded = {
-    x: phone ? innerWidth / 2 - PHONE_MAP_WIDTH / 2 : 0,
-    scale: phone ? (0.84 * innerWidth) / PHONE_MAP_WIDTH : 0.33,
+    x: (screen - paper) / 2,
+    scale: paper > screen ? (0.84 * screen) / paper : 0.33,
   };
   root.classList.replace('waiting', 'opening');
 
   gsap
-    .timeline({ onComplete: () => root.classList.remove('opening') })
+    .timeline({
+      onComplete: () => {
+        root.classList.remove('opening');
+        unfold.remove();
+      },
+    })
     .fromTo(
       '.sheet',
       { x: folded.x, yPercent: -50, scale: 0.03, rotation: -120 },

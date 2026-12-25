@@ -1,7 +1,7 @@
 ---
 /** The past, present and future cards, then how to get in touch. */
 import '../styles/contact.css';
-import { cv, links } from '../data/site';
+import { cv, cvLabel, links } from '../data/site';
 import { attr } from '../data/text';
 import Art from './Art.astro';
 import T from './T.astro';
@@ -59,28 +59,10 @@ const cards = [
           <Art name="icons/github" />
         </a>
         <a class="cv" {...attr('href', cv)}>
-          <T text={{ en: 'Download my CV', fr: 'Télécharger mon CV' }} />
+          <T text={cvLabel} />
         </a>
       </div>
     </div>
-    <svg class="airplane" aria-hidden="true" viewBox="-20 40 580 310">
-      <path
-        class="trail"
-        d="M-20 330C90 350 180 300 190 220S90 130 96 220S230 330 330 250"
-        fill="none"
-        stroke="#A9BDF3"
-        stroke-width="4"
-        stroke-dasharray="3 13"
-        stroke-linecap="round"
-      ></path>
-      <g class="flyer">
-        <g class="glider">
-          <path d="M530 60L290 172L372 206Z" fill="#FFFDF6"></path>
-          <path d="M530 60L372 206L380 278Z" fill="#C9D6FA"></path>
-          <path d="M530 60L380 278L418 226Z" fill="#8FA5E4"></path>
-          <path d="M530 60L402 220L486 262Z" fill="#FFFDF6"></path>
-        </g>
-      </g>
-    </svg>
+    <Art name="airplane" class="airplane" />
   </div>
 </section>
