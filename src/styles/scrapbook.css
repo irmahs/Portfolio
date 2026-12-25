@@ -28,8 +28,8 @@
 .scrap::before {
   content: attr(data-letter);
 }
-/* Eight kinds of paper, in turn: patterned, plain, patterned, plain... */
-/* Medieval: a framed first letter in brown ink on parchment, filled with leaves */
+/* In turn: a fancy letter on plain paper, then a simple letter on fancy paper */
+/* Medieval: a framed first letter, filled with leaves */
 .scrap:nth-of-type(8n + 2) {
   min-width: 1.16em;
   padding: 0.09em 0.05em 0.21em 0;
@@ -46,27 +46,26 @@
   clip-path: polygon(2% 3%, 52% 0, 98% 2%, 100% 58%, 98% 98%, 42% 100%, 1% 97%, 0 45%);
   transform: rotate(-4deg);
 }
-/* Calligraphy */
+/* Washi paper, with waves */
 .scrap:nth-of-type(8n + 3) {
-  background: #8fd9bd;
+  min-width: 0.86em;
+  background: url('../art/washi.svg') 0 0/0.62em;
   font:
-    400 0.96em/1.04 'Pinyon Script',
-    cursive;
-  -webkit-text-stroke: 0.02em;
+    700 0.9em/1.11 'Zen Maru Gothic',
+    sans-serif;
   text-transform: uppercase;
-  padding: 0.1em 0.2em 0.08em 0.12em;
-  transform: rotate(4deg) translateY(-0.03em);
+  transform: rotate(4deg) translateY(0.03em);
 }
-/* Grid paper */
+/* Calligraphy */
 .scrap:nth-of-type(8n + 4) {
-  background:
-    linear-gradient(#b9c1fa 0.03em, transparent 0) 0 0.07em/100% 0.17em,
-    linear-gradient(90deg, #b9c1fa 0.03em, transparent 0) 0.07em 0/0.17em 100%,
-    var(--paper);
+  min-width: 0.58em;
+  padding: 0.05em 0.15em 0.02em 0.06em;
+  background: var(--paper);
   font:
-    700 1em/1 'Courier New',
-    monospace;
-  transform: rotate(-3deg);
+    400 1.5em/0.76 'Pinyon Script',
+    cursive;
+  -webkit-text-stroke: 0.014em;
+  transform: rotate(-3deg) translateY(0.02em);
 }
 /* Comic Sans, or its lookalike on devices without it, on a taped sticky note with a curled corner */
 .scrap:nth-of-type(8n + 5) {
@@ -115,7 +114,7 @@
   );
   transform: rotate(-7deg);
 }
-/* Pencil on crumpled paper: the strokes show through the letter */
+/* Pencil: the strokes show through the letter */
 .scrap:nth-of-type(8n + 6) {
   background:
     repeating-linear-gradient(
@@ -126,7 +125,7 @@
       #7682a8 0.095em 0.108em,
       #35436f 0.108em 0.15em
     ),
-    url('../art/crumpled.svg') 0 0/100% 100%;
+    linear-gradient(#a2acf8, #a2acf8);
   -webkit-background-clip: text, border-box;
   background-clip: text, border-box;
   font:
@@ -135,6 +134,14 @@
   color: transparent;
   -webkit-text-stroke: 0.012em #2b3965;
   text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+/* Crumpled paper */
+.scrap:nth-of-type(8n + 7) {
+  background: url('../art/crumpled.svg') 0 0/100% 100%;
+  font:
+    700 0.9em/1.11 'Zen Maru Gothic',
+    sans-serif;
   clip-path: polygon(
     3% 7%,
     22% 2%,
@@ -154,21 +161,11 @@
     5% 48%,
     0 27%
   );
-  transform: rotate(-4deg);
-}
-/* Ink brush on pink paper */
-.scrap:nth-of-type(8n + 7) {
-  background: #f9a9bd;
-  min-width: 0.36em;
-  padding: 0 0.05em 0.06em;
-  font:
-    400 1.8em/0.62 'East Sea Dokdo',
-    cursive;
   transform: rotate(3deg) translateY(0.03em);
 }
-/* Graffiti on washi paper, with waves */
+/* Graffiti */
 .scrap:nth-of-type(8n + 8) {
-  background: url('../art/washi.svg') 0 0/0.62em;
+  background: #8fd9bd;
   font:
     400 0.94em/1.06 'Permanent Marker',
     cursive;
@@ -177,11 +174,14 @@
   padding-right: 0.2em;
   transform: rotate(-5deg);
 }
-/* Handwriting on yellow paper */
+/* Typewriter on grid paper */
 .scrap:nth-of-type(8n + 9) {
-  background: var(--sun);
+  background:
+    linear-gradient(#fff0bd 0.03em, transparent 0) 0 0.07em/100% 0.17em,
+    linear-gradient(90deg, #fff0bd 0.03em, transparent 0) 0.07em 0/0.17em 100%,
+    var(--sun);
   font:
-    700 1.14em/0.88 'Dancing Script',
-    cursive;
+    700 1em/1 'Courier New',
+    monospace;
   transform: rotate(5deg);
 }

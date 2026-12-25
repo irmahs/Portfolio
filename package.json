@@ -13,8 +13,6 @@
   "dependencies": {
     "@fontsource/cabin-sketch": "^6.0.0",
     "@fontsource/comic-relief": "^6.0.0",
-    "@fontsource/dancing-script": "^6.0.0",
-    "@fontsource/east-sea-dokdo": "^6.0.0",
     "@fontsource/permanent-marker": "^6.0.0",
     "@fontsource/pinyon-script": "^6.0.0",
     "@fontsource/uncial-antiqua": "^6.0.0",
