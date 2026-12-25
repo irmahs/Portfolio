@@ -1,38 +1,44 @@
-# Portfolio — Irma Houver Sing
+# Portfolio: Irma Houver Sing
 
-A personal portfolio designed as an iPhone app UI, with a toggleable web view. Deployed on GitHub Pages.
+My portfolio as a paper map: it unfolds, follows the cities I have lived in, and ends with a paper airplane.
 
 **Live:** https://irmahs.github.io/Portfolio
 
-## Features
+## What is on the page
 
-- iPhone mockup UI with status bar, bottom nav, and home indicator
-- Toggle between **mobile** and **web** view
-- **Dark / light** theme with persistence
-- **EN / FR** language toggle
-- Paris time in the status bar
-- Page transition animations
-- Deployed automatically via GitHub Actions
+- **The map:** scroll, swipe or click through seven cities, while a plane, a bus, a horse and others travel between them
+- **What I've worked on:** a ticket for each job
+- **What I've built:** Tournament Leaderboard, and a passport with a stamp for each app
+- **Where next?:** three cards (past, present, future), then how to reach me
+- English and French, with the matching CV. The choice is remembered.
+- Snow from December to February
+- No animations for visitors whose device asks for reduced motion
 
-## Structure
+## Built with
 
-| File / Folder | Purpose |
+[Astro](https://astro.build) and TypeScript. Astro turns the components into one plain HTML page, so visitors only download a few small scripts.
+
+| Folder | What is in it |
 |---|---|
-| `index.html` | Home — avatar, tags, quick-nav |
-| `about.html` | Bio, values, hobbies |
-| `journey.html` | Experience & education timeline |
-| `skills.html` | Technical skills & proficiency bars |
-| `projects.html` | Project list with links |
-| `css/style.css` | All styles (mobile, web view, dark theme) |
-| `js/layout.js` | Shared layout — partials, i18n, controls, transitions |
-| `js/main.js` | Skill bar animation |
-| `partials/` | Shared status bar and bottom nav HTML |
-| `.github/workflows/deploy.yml` | GitHub Pages auto-deployment |
+| `src/data/` | All the text, in both languages: cities, jobs, projects, links |
+| `src/components/` | One component for each part of the page |
+| `src/art/` | The drawings, as SVG |
+| `src/images/` | Screenshots of the apps. Astro resizes and compresses them. |
+| `src/scripts/` | The map, the passport, the cards, the language switch and the snow |
+| `src/styles/` | One style sheet for each part of the page |
 
-## Local development
+To change a text, a date or a skill, edit the matching file in `src/data/`.
 
-Requires an HTTP server (partials load via `fetch`). Open with the **Live Server** VS Code extension — right-click `index.html` → *Open with Live Server*.
+## Run it
+
+Needs Node 22.23.4 or later.
+
+```sh
+npm install
+npm run dev      # http://localhost:4321/Portfolio
+npm run build    # checks the types, then builds into dist/
+```
 
 ## Deployment
 
-Automatically deployed to GitHub Pages on every push to `main`.
+Every push to `main` builds the site and puts it on GitHub Pages.

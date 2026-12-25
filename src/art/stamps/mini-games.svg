@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" stroke-linejoin="round">
+<path d="M66 14H174L234 110L174 206H66L6 110Z" fill="none" stroke="#2B3F8C" stroke-width="5"/>
+<path d="M71 23H169L223 110L169 197H71L17 110Z" fill="none" stroke="#2B3F8C" stroke-width="2"/>
+<g transform="translate(68 24) scale(0.52)">
+<path d="M34 108L166 108L188 150L12 150Z" fill="#FAFBFC" stroke="#F3E6C6"/>
+<path d="M100 108L166 108L188 150L100 150Z" fill="#EAECF3" stroke="#E8D7AF"/>
+<path d="M12 150L100 150L100 176L18 176L12 170Z" fill="#D1D6E6" stroke="#D6C190"/>
+<path d="M100 150L188 150L188 170L182 176L100 176Z" fill="#BAC1DA" stroke="#C4AC78"/>
+<path d="M103 128L99.4 134L89.5 138.4L76 140L62.5 138.4L52.6 134L49 128L52.6 122L62.5 117.6L76 116L89.5 117.6L99.4 122Z" fill="#8490BC" stroke="#8F7C55"/>
+<path d="M68 68L76 68L76 132L66 130Z" fill="#FFFFFF" stroke="#FFF9E8"/>
+<path d="M76 68L86 68L88 130L76 132Z" fill="#D8DBEA" stroke="#D9C79C"/>
+<path d="M112 46L108.6 60.8L99.2 72.6L85.6 79.1L70.4 79.1L56.8 72.6L47.4 60.8L44 46L47.4 31.2L56.8 19.4L70.4 12.9L85.6 12.9L99.2 19.4L108.6 31.2Z" fill="#929DC4" stroke="#F2604F"/>
+<path d="M78 12L91 14.6L102 22L109.4 33L112 46L109.4 59L102 70L91 77.4L78 80Z" fill="#7784B5" stroke="#D94838"/>
+<path d="M56 34L68 22L78 24L64 40Z" fill="#C6CBE0" stroke="#FF9C8C"/>
+<path d="M139 143L136.5 147.1L130 149.7L122 149.7L115.5 147.1L113 143L115.5 138.9L122 136.3L130 136.3L136.5 138.9Z" fill="#6372AB" stroke="#B93C30"/>
+<path d="M139 138L136.5 142.1L130 144.7L122 144.7L115.5 142.1L113 138L115.5 133.9L122 131.3L130 131.3L136.5 133.9Z" fill="#9EA7CB" stroke="#F2705A"/>
+<path d="M169 131L166.5 135.1L160 137.7L152 137.7L145.5 135.1L143 131L145.5 126.9L152 124.3L160 124.3L166.5 126.9Z" fill="#6372AB" stroke="#B93C30"/>
+<path d="M169 126L166.5 130.1L160 132.7L152 132.7L145.5 130.1L143 126L145.5 121.9L152 119.3L160 119.3L166.5 121.9Z" fill="#9EA7CB" stroke="#F2705A"/>
+</g>
+<text x="120" y="150" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="1.6" fill="#2B3F8C">MINI GAMES</text>
+<text x="120" y="180" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="1.6" fill="#2B3F8C">2026</text>
+</svg>
