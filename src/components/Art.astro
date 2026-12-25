@@ -1,0 +1,21 @@
+---
+/** Puts a drawing from src/art straight into the page, with the attributes given on its <svg>. */
+interface Props {
+  name: string;
+  /** Swaps one id for another, for a drawing that is on the page twice. */
+  rename?: [from: string, to: string];
+  [attribute: string]: unknown;
+}
+const { name, rename, ...attributes } = Astro.props;
+
+const files = import.meta.glob<string>('../art/**/*.svg', { query: '?raw', import: 'default', eager: true });
+let svg = files[`../art/${name}.svg`];
+if (!svg) throw new Error(`There is no drawing called ${name}`);
+if (rename) svg = svg.replaceAll(rename[0], rename[1]);
+
+const [, own, inside] = svg.trim().match(/^<svg xmlns="[^"]*"([^>]*)>(.*)<\/svg>$/s)!;
+const ownAttributes = Object.fromEntries([...own.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+const hidden = 'role' in attributes ? {} : { 'aria-hidden': 'true' as const };
+---
+
+<svg {...ownAttributes} {...hidden} {...attributes} set:html={inside.replace(/>\n</g, '><')} />

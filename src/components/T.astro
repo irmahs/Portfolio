@@ -1,0 +1,18 @@
+---
+/** Text in both languages. Only the one for the current language shows. */
+import { type Text } from '../data/text';
+
+interface Props {
+  text: Text;
+}
+const { text } = Astro.props;
+---
+
+{typeof text === 'string' ? (
+  text
+) : (
+  <>
+    <span class="en" lang="en" set:html={text.en} />
+    <span class="fr" lang="fr" set:html={text.fr} />
+  </>
+)}
