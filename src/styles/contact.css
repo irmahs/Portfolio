@@ -144,6 +144,9 @@
 .icon-link:hover svg {
   transform: scale(1.14);
 }
+.contact a:not(.email):hover {
+  color: var(--sun);
+}
 .icon-link.email {
   background: var(--sun);
   color: var(--ink);
