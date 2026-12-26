@@ -13,6 +13,9 @@ export const curve = (x1: number, y1: number, x2: number, y2: number) => {
 export const SOFT = curve(0.25, 0.1, 0.25, 1);
 export const SETTLE = curve(0.05, 0.7, 0.1, 1);
 
+/** When the page appears, in seconds from the start of the opening. */
+export const PAGE = 3.8;
+
 gsap.defaults({ ease: SOFT });
 
 export { gsap };

@@ -1,7 +1,8 @@
 import '../styles/snow.css';
+import { drifts } from './drifts';
 import { calm } from './page';
 
-/** Snow over the whole page, from December to February. */
+/** Snow over the whole page, falling and piling up, from December to February. */
 const winter = [11, 0, 1].includes(new Date().getMonth());
 
 interface Flake {
@@ -123,4 +124,7 @@ function snow() {
   requestAnimationFrame(fall);
 }
 
-if (winter && !calm) snow();
+if (winter && !calm) {
+  snow();
+  drifts();
+}

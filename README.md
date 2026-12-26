@@ -12,7 +12,7 @@ My portfolio as a paper map: it unfolds, follows the cities I have lived in, and
 - **Where next?:** three cards (past, present, future), then how to reach me
 - **The gecko**, beside the language switch (top left on a phone): back to [irmahs.dev](https://irmahs.dev), in the same tab
 - English and French, with the matching CV. The choice is remembered.
-- Snow from December to February
+- Snow from December to February, which slowly piles up on the page
 - No animations for visitors whose device asks for reduced motion
 
 ## Built with

@@ -14,34 +14,36 @@ import T from './T.astro';
   </h2>
   <div class="tickets">
     {jobs.map((job) => (
-      <article class="ticket" style={`--color:${job.color}`}>
-        <div class="ticket-stub">
-          <span class="stamp" aria-hidden="true" style={`transform:rotate(${job.tilt}deg)`}>
-            <span>
-              <Scene name={job.scene} />
+      <div class="ticket-place">
+        <article class="ticket" style={`--color:${job.color}`}>
+          <div class="ticket-stub">
+            <span class="stamp" aria-hidden="true" style={`transform:rotate(${job.tilt}deg)`}>
+              <span>
+                <Scene name={job.scene} />
+              </span>
             </span>
-          </span>
-          <p class="serif dates">
-            <T text={job.from} />
-            <Art name="arrow" role="img" {...attr('aria-label', { en: 'to', fr: 'à' })} />
-            <T text={job.to} />
-          </p>
-        </div>
-        <div class="ticket-body">
-          <h3 class="serif">{job.company}</h3>
-          <p class="role">
-            <T text={job.role} />
-          </p>
-          <ul class="points">
-            {job.points.map((point) => (
-              <li>
-                <T text={point} />
-              </li>
-            ))}
-          </ul>
-          <Chips items={job.technology} />
-        </div>
-      </article>
+            <p class="serif dates">
+              <T text={job.from} />
+              <Art name="arrow" role="img" {...attr('aria-label', { en: 'to', fr: 'à' })} />
+              <T text={job.to} />
+            </p>
+          </div>
+          <div class="ticket-body">
+            <h3 class="serif">{job.company}</h3>
+            <p class="role">
+              <T text={job.role} />
+            </p>
+            <ul class="points">
+              {job.points.map((point) => (
+                <li>
+                  <T text={point} />
+                </li>
+              ))}
+            </ul>
+            <Chips items={job.technology} />
+          </div>
+        </article>
+      </div>
     ))}
   </div>
 </section>

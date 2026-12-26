@@ -1,4 +1,4 @@
-import { SETTLE, curve, gsap } from './motion';
+import { PAGE, SETTLE, curve, gsap } from './motion';
 import { find, root } from './page';
 
 /**
@@ -8,7 +8,6 @@ import { find, root } from './page';
 const SPIN_IN = 0;
 const UNFOLD = 0.85;
 const LAND = 2.25;
-export const PAGE = 3.8;
 
 const hero = find('.hero');
 const map = find('.map');
