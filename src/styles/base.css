@@ -33,8 +33,8 @@ a:hover {
   font:
     700 17px 'Zen Maru Gothic',
     sans-serif;
-  /* The cut corner, with room above the button for snow. */
-  clip-path: polygon(0 -12px, calc(100% - 15px) -12px, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+  /* The cut corner, with room above the button for what settles on it. */
+  clip-path: polygon(0 -20px, calc(100% - 15px) -20px, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
   position: relative;
   background: var(--sun);
 }

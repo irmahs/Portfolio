@@ -301,7 +301,7 @@
   .mapbox {
     overflow-x: auto;
     overflow-y: hidden;
-    /* Room above the map for the raised city and its snow. */
+    /* Room above the map for the raised city and what lies on it. */
     padding-top: 40px;
     margin-top: -40px;
   }

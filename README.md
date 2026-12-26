@@ -12,7 +12,7 @@ My portfolio as a paper map: it unfolds, follows the cities I have lived in, and
 - **Where next?:** three cards (past, present, future), then how to reach me
 - **The gecko**, beside the language switch (top left on a phone): back to [irmahs.dev](https://irmahs.dev), in the same tab
 - English and French, with the matching CV. The choice is remembered.
-- Snow from December to February, which slowly piles up on the page
+- Something falls and settles on the page in every season: snow in winter, petals in spring, parasols and slices of fruit in summer, leaves in autumn. Add `?season=spring` to the address to see one early.
 - No animations for visitors whose device asks for reduced motion
 
 ## Built with
@@ -25,7 +25,7 @@ My portfolio as a paper map: it unfolds, follows the cities I have lived in, and
 | `src/components/` | One component for each part of the page |
 | `src/art/` | The drawings, as SVG |
 | `src/images/` | Screenshots of the apps. Astro resizes and compresses them. |
-| `src/scripts/` | The opening, the trip, the map, the passport, the cards, the language switch and the snow |
+| `src/scripts/` | The opening, the trip, the map, the passport, the cards, the language switch and the seasons |
 | `src/styles/` | One style sheet for each part of the page |
 
 To change a text, a date or a skill, edit the matching file in `src/data/`.
