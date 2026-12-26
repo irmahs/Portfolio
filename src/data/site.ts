@@ -4,6 +4,9 @@ export const name = 'Irma Houver Sing';
 /** Shown by search engines and in link previews. */
 export const description = 'Irma Houver Sing: full-stack creative software engineer based in Paris.';
 
+/** The site this page belongs to, with all my apps. */
+export const home = 'https://irmahs.dev';
+
 export const cv: Text = {
   en: 'https://irmahs.dev/cv/Irma_Houver_Sing_CV.pdf',
   fr: 'https://irmahs.dev/cv/Irma_Houver_Sing_CV_FR.pdf',
