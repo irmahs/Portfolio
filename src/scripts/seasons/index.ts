@@ -8,7 +8,7 @@ import { winter } from './winter';
 
 /**
  * Something falls over the whole page and settles on the edges below: snow in winter, petals in spring,
- * parasols and slices of fruit in summer, leaves in autumn. Add ?season=spring to the address to see one early.
+ * slices of fruit in summer, leaves in autumn. Add ?season=spring to the address to see one early.
  */
 const seasons = new Map(Object.entries({ winter, spring, summer, autumn }));
 

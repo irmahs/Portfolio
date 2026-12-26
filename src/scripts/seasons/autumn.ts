@@ -19,12 +19,19 @@ const ginkgo = (light: string, dark: string): Fold[] => [
   stem(dark),
   ['M0 0.6C-0.1 0.2 -0.5 -0.05 -0.95 -0.1C-0.85 -0.6 -0.5 -0.85 -0.12 -0.8L0 -0.4Z', light, dark],
 ];
+const oak = (light: string, dark: string): Fold[] => [
+  stem(dark),
+  [
+    'M0 -1C-0.3 -1 -0.36 -0.74 -0.18 -0.62C-0.56 -0.74 -0.66 -0.3 -0.24 -0.22C-0.76 -0.3 -0.76 0.2 -0.24 0.18C-0.58 0.2 -0.52 0.58 -0.14 0.52L0 0.72Z',
+    light,
+    dark,
+  ],
+];
 const leaves = [
   maple('#e8694f', '#c94a35'),
   beech('#f2a64a', '#dc8527'),
   ginkgo('#fbd45c', '#e9b233'),
-  maple('#f08a4b', '#d96c2e'),
-  beech('#b9743f', '#98572a'),
+  oak('#b9743f', '#98572a'),
 ].map(folded);
 
 const air: Air = {

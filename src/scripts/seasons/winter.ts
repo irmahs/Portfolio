@@ -12,8 +12,8 @@ const round = picture((context) => {
   context.fillRect(-1, -1, 2, 2);
 });
 
-/** A folded paper flake: six points, each with a light and a shaded half. */
-const paper = picture((context) => {
+/** A folded paper star: six points, each with a light and a shaded half. */
+const star = picture((context) => {
   for (let point = 0; point < 6; point++) {
     for (const [side, color] of [
       [-1, '#fff'],
@@ -31,10 +31,35 @@ const paper = picture((context) => {
   }
 });
 
-const flake = { picture: round, size: [4, 9] } as const;
+/** A crystal: six arms with branches, white with a blue rim. */
+const crystal = picture((context) => {
+  const arms = new Path2D();
+  for (let arm = 0; arm < 6; arm++) {
+    const turn = new DOMMatrix().rotate(arm * 60);
+    arms.addPath(new Path2D('M0 0L0 -0.9M-0.24 -0.8L0 -0.52L0.24 -0.8'), turn);
+  }
+  context.lineCap = context.lineJoin = 'round';
+  for (const [color, width] of [
+    ['#8fa5e4', 0.2],
+    ['#fff', 0.09],
+  ] as const) {
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    context.stroke(arms);
+  }
+});
+
+const small = { picture: round, size: [4, 9] } as const;
 
 const air: Air = {
-  pieces: [{ picture: paper, size: [10, 18], spin: 0.35 }, flake, flake, flake],
+  pieces: [
+    { picture: star, size: [10, 18], spin: 0.35 },
+    small,
+    small,
+    { picture: crystal, size: [16, 26], spin: 0.3 },
+    small,
+    small,
+  ],
   space: 15_000,
   most: 90,
   fall: [22, 60],

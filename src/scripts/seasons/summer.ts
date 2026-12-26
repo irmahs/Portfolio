@@ -26,24 +26,21 @@ const watermelon = folded([
   ['M-0.14 0.08L-0.21 0.28L-0.08 0.28Z', '#22305e', '#22305e'],
 ]);
 
-/** An open parasol, with stripes that meet at the top. */
-const parasol = (light: string, dark: string) =>
-  folded([
-    ['M0 -0.9L-0.05 -0.9L-0.05 0.95L0 0.95Z', '#b9743f', '#98572a'],
-    ['M0 -0.8C-0.55 -0.78 -0.95 -0.4 -0.98 0.1L-0.62 -0.02L-0.3 0.1L0 -0.02Z', light, dark],
-    ['M0 -0.8C-0.4 -0.6 -0.6 -0.3 -0.62 -0.02L-0.3 0.1C-0.28 -0.3 -0.16 -0.6 0 -0.8Z', '#fff', '#dfe6fb'],
-  ]);
+const melon = folded([
+  ['M0 0.86C-0.6 0.86 -1 0.35 -0.98 -0.5C-0.7 -0.24 -0.35 -0.14 0 -0.14Z', '#8fc274', '#75a95b'],
+  ['M0 0.7C-0.5 0.7 -0.85 0.28 -0.87 -0.41C-0.62 -0.22 -0.32 -0.14 0 -0.14Z', '#ffe0b0', '#fbd097'],
+  ['M0 0.6C-0.43 0.6 -0.73 0.24 -0.77 -0.35C-0.56 -0.2 -0.3 -0.14 0 -0.14Z', '#ffae70', '#f79352'],
+]);
 
-const treats = [
-  parasol('#f4707c', '#dd5066'),
+const fruits = [
   citrus('#fbc12f', '#fde07a', '#f9d04e'),
-  watermelon,
-  parasol('#3fb6c8', '#2a98ad'),
   citrus('#7cc36a', '#c5e89a', '#a5d777'),
+  watermelon,
+  melon,
 ];
 
 const air: Air = {
-  pieces: treats.map((picture) => ({ picture, size: [18, 32], spin: 0.5 })),
+  pieces: fruits.map((picture) => ({ picture, size: [18, 32], spin: 0.5 })),
   space: 48_000,
   most: 28,
   fall: [26, 54],
@@ -53,4 +50,4 @@ const air: Air = {
   opacity: [0.85, 1],
 };
 
-export const summer = { air, ledge: litter(treats, (depth) => Math.min(30, 11 + depth * 0.6), 2.8) };
+export const summer = { air, ledge: litter(fruits, (depth) => Math.min(30, 11 + depth * 0.6), 2.8) };
