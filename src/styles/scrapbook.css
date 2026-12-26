@@ -81,9 +81,9 @@
   --tilt: 5deg;
   --worn: 0.3em 1.1em;
 }
-/* Washi tape: hemp leaf pattern, zigzag ends */
+/* Washi tape: waves, zigzag ends */
 .scrap:nth-of-type(8n + 6) {
-  --page: url('../art/washi.svg') 0 0 / 0.62em;
+  --page: url('../art/washi.svg') 0.04em 0 / 0.46em;
   --print: var(--ink);
   --face: 'Alfa Slab One', serif;
   --size: 1.08em;
