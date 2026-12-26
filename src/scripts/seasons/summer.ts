@@ -1,5 +1,6 @@
 import { type Air, picture } from './air';
-import { fold, litter } from './paper';
+import { heap } from './heap';
+import { fold } from './paper';
 
 /** Half a slice of citrus fruit, cut side up. */
 const citrus = (peel: string, light: string, dark: string) =>
@@ -22,11 +23,7 @@ const citrus = (peel: string, light: string, dark: string) =>
     }
   });
 
-const fruits = [
-  citrus('#fbc12f', '#fde07a', '#f9d04e'),
-  citrus('#7cc36a', '#c5e89a', '#a5d777'),
-  citrus('#f58b3c', '#ffb876', '#fb9f52'),
-];
+const fruits = [citrus('#fbc12f', '#fde07a', '#f9d04e'), citrus('#7cc36a', '#c5e89a', '#a5d777')];
 
 const air: Air = {
   pieces: fruits.map((picture) => ({ picture, size: [17, 30], spin: 0.5 })),
@@ -39,4 +36,8 @@ const air: Air = {
   opacity: [0.85, 1],
 };
 
-export const summer = { air, ledge: litter(fruits, (depth) => Math.min(30, 11 + depth * 0.6), 2.1) };
+export const summer = {
+  air,
+  /** A slushy, that drips. */
+  ledge: heap(['#fbd04e', '#c0e68c'], { pictures: fruits, drips: true }),
+};

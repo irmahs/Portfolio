@@ -1,5 +1,5 @@
 import { type Air, picture } from './air';
-import { type Ledge, shape } from './ledges';
+import { heap } from './heap';
 
 /** A round flake, with a blue rim so that it shows on the cream parts of the page too. */
 const round = picture((context) => {
@@ -42,45 +42,4 @@ const air: Air = {
   opacity: [0.55, 0.95],
 };
 
-type Point = readonly [x: number, y: number];
-
-/** A soft line through the middle of each pair of points. */
-function line(points: Point[]) {
-  const [first, ...rest] = points;
-  const last = rest.pop()!;
-  const bends = rest.map(([x, y], i) => {
-    const [nextX, nextY] = rest[i + 1] ?? last;
-    return `Q${x.toFixed(1)} ${y.toFixed(1)} ${((x + nextX) / 2).toFixed(1)} ${((y + nextY) / 2).toFixed(1)}`;
-  });
-  return `L${first.map((n) => n.toFixed(1)).join(' ')}${bends.join('')}L${last.map((n) => n.toFixed(1)).join(' ')}`;
-}
-
-/** Two layers of cut paper, a blue one behind a white one. */
-const ledge: Ledge = (svg, { width, depth, most, roll }) => {
-  const points = (size: number, height: (x: number, end: boolean) => number) => {
-    const count = Math.max(3, Math.round(width / size));
-    return Array.from({ length: count + 1 }, (_, i): Point => {
-      const end = i === 0 || i === count;
-      const x = ((end ? i : i + (roll() - 0.5) * 0.6) * width) / count;
-      return [x, height(x, end)];
-    });
-  };
-  const heaps = (deep: number) =>
-    points(14 + depth * 1.5, (x, end) => -deep * most(x) * (end ? 0.6 : 0.4 + 0.6 * roll()));
-  // The lower edge hangs over the element a little.
-  const hang = Math.min(9, depth * 0.55);
-  const edge = points(11 + depth * 0.6, () => hang * (0.05 + 0.95 * roll())).reverse();
-
-  const layer = (top: Point[], drop: number, color: string) => {
-    const under = line(edge.map(([x, y]) => [x, y + drop]));
-    return shape('path', { d: `M0 0${line(top)}L${width} 0${under}Z`, fill: color });
-  };
-  // The blue paper also shows a little below the white one, as its shadow.
-  const snow = shape('g', {});
-  snow.append(layer(heaps(depth), 1.5, '#bccaf6'), layer(heaps(depth * 0.76), 0, '#fff'));
-  svg.append(snow);
-
-  return (grown) => snow.setAttribute('transform', `scale(1 ${grown.toFixed(4)})`);
-};
-
-export const winter = { air, ledge };
+export const winter = { air, ledge: heap(['#bccaf6', '#fff']) };

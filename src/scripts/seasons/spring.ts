@@ -1,5 +1,6 @@
 import { type Air, picture } from './air';
-import { fold, litter } from './paper';
+import { heap } from './heap';
+import { fold } from './paper';
 
 /** A cherry blossom: five petals, each with a notch at its tip. */
 const blossom = picture((context) => {
@@ -19,16 +20,13 @@ const blossom = picture((context) => {
 });
 
 /** A loose petal, smaller than a whole blossom. */
-const petal = (light: string, dark: string) =>
-  picture((context) => {
-    context.scale(0.62, 0.62);
-    fold(context, [['M0 1C-0.9 0.5 -0.95 -0.5 -0.35 -0.95L0 -0.6Z', light, dark]]);
-  });
-
-const petals = [petal('#ffe1e9', '#fbb9ca'), petal('#ffc7d6', '#f294ad')];
+const petal = picture((context) => {
+  context.scale(0.62, 0.62);
+  fold(context, [['M0 1C-0.9 0.5 -0.95 -0.5 -0.35 -0.95L0 -0.6Z', '#ffe1e9', '#fbb9ca']]);
+});
 
 const air: Air = {
-  pieces: [blossom, ...petals, ...petals].map((picture) => ({
+  pieces: [blossom, petal, petal, petal].map((picture) => ({
     picture,
     size: [15, 28],
     spin: 0.7,
@@ -45,5 +43,5 @@ const air: Air = {
 
 export const spring = {
   air,
-  ledge: litter([blossom, ...petals], (depth) => Math.min(24, 10 + depth * 0.5), 2),
+  ledge: heap(['#fbb4c7', '#ffdbe5'], { pictures: [blossom, petal] }),
 };

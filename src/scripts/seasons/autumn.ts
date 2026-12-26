@@ -1,5 +1,6 @@
 import type { Air } from './air';
-import { type Fold, folded, litter } from './paper';
+import { heap } from './heap';
+import { type Fold, folded } from './paper';
 
 const stem = (color: string): Fold => ['M0 0.5L-0.05 0.5L-0.04 1L0 1Z', color, color];
 
@@ -15,7 +16,7 @@ const ginkgo = (light: string, dark: string): Fold[] => [
   stem(dark),
   ['M0 0.6C-0.1 0.2 -0.5 -0.05 -0.95 -0.1C-0.85 -0.6 -0.5 -0.85 -0.12 -0.8L0 -0.4Z', light, dark],
 ];
-const leaves = [maple('#e8694f', '#c94a35'), ginkgo('#fbd45c', '#e9b233')].map(folded);
+const leaves = [maple('#f28a3c', '#dc6c26'), ginkgo('#fbd45c', '#e9b233')].map(folded);
 
 const air: Air = {
   pieces: leaves.map((picture) => ({ picture, size: [15, 30], spin: 0.7, flip: 1.1 })),
@@ -28,4 +29,7 @@ const air: Air = {
   opacity: [0.8, 1],
 };
 
-export const autumn = { air, ledge: litter(leaves, (depth) => Math.min(24, 9 + depth * 0.5), 2) };
+export const autumn = {
+  air,
+  ledge: heap(['#a85c26', '#d98b40'], { pictures: leaves }),
+};
