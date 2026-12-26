@@ -7,7 +7,7 @@ import { summer } from './summer';
 import { winter } from './winter';
 
 /**
- * Something falls over the whole page and settles on the edges below: snow in winter, cherry blossom in spring,
+ * Something falls over the whole page and piles up on the edges it lands on: snow in winter, cherry blossom in spring,
  * slices of citrus fruit in summer, leaves in autumn. Add ?season=spring to the address to see one early.
  */
 const seasons = new Map(Object.entries({ winter, spring, summer, autumn }));
@@ -24,8 +24,7 @@ function show(on: boolean) {
   root.classList.toggle('plain', !on);
   if (!on || started) return;
   started = true;
-  fill(season.air);
-  settle(season.ledge);
+  fill(season.air, settle(season.look));
 }
 
 function stored() {
