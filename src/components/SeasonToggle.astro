@@ -1,0 +1,14 @@
+---
+/** Shows or hides what falls and settles on the page. Its title is also its name for screen readers. */
+import { attr } from '../data/text';
+import Art from './Art.astro';
+---
+
+<button
+  class="season"
+  type="button"
+  aria-pressed="true"
+  {...attr('title', { en: 'Seasonal decorations', fr: 'Décorations de saison' })}
+>
+  <Art name="icons/popper" />
+</button>

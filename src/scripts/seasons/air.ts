@@ -1,4 +1,5 @@
 import '../../styles/air.css';
+import { root } from '../page';
 
 /** A range: the value of what is far away, then of what is close by. */
 type Range = readonly [far: number, near: number];
@@ -92,6 +93,8 @@ export function fill({ pieces, space, most, fall, drift = [0, 0], sway, swing, o
     // After a pause, such as another tab, everything carries on from where it was.
     const seconds = Math.min(0.05, (now - last) / 1000);
     last = now;
+    requestAnimationFrame(move);
+    if (root.classList.contains('plain')) return;
     context.clearRect(0, 0, width, height);
     for (const one of flying) {
       const { piece, near, side } = one;
@@ -120,7 +123,6 @@ export function fill({ pieces, space, most, fall, drift = [0, 0], sway, swing, o
       context.drawImage(piece.picture, -size / 2, -size / 2, size, size);
       context.restore();
     }
-    requestAnimationFrame(move);
   }
 
   fit();

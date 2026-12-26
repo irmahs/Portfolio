@@ -12,25 +12,6 @@ const round = picture((context) => {
   context.fillRect(-1, -1, 2, 2);
 });
 
-/** A folded paper star: six points, each with a light and a shaded half. */
-const star = picture((context) => {
-  for (let point = 0; point < 6; point++) {
-    for (const [side, color] of [
-      [-1, '#fff'],
-      [1, '#a9bdf3'],
-    ] as const) {
-      context.beginPath();
-      context.moveTo(0, 0);
-      context.lineTo(0, -0.96);
-      context.lineTo(side * 0.23, -0.4);
-      context.closePath();
-      context.fillStyle = color;
-      context.fill();
-    }
-    context.rotate(Math.PI / 3);
-  }
-});
-
 /** A crystal: six arms with branches, white with a blue rim. */
 const crystal = picture((context) => {
   const arms = new Path2D();
@@ -52,14 +33,7 @@ const crystal = picture((context) => {
 const small = { picture: round, size: [4, 9] } as const;
 
 const air: Air = {
-  pieces: [
-    { picture: star, size: [10, 18], spin: 0.35 },
-    small,
-    small,
-    { picture: crystal, size: [16, 26], spin: 0.3 },
-    small,
-    small,
-  ],
+  pieces: [{ picture: crystal, size: [16, 26], spin: 0.3 }, small, small, small],
   space: 15_000,
   most: 90,
   fall: [22, 60],
