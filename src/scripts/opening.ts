@@ -63,7 +63,7 @@ function open() {
     )
     .from('.shade', { opacity: 0, duration: 0.7, clearProps: 'opacity' }, PAGE + 0.15)
     .from(
-      ['.intro .rise', '.language'],
+      ['.intro .rise', '.home', '.language'],
       {
         opacity: 0,
         y: 26,

@@ -137,6 +137,39 @@
 .story p {
   text-wrap: pretty;
 }
+.home {
+  position: absolute;
+  z-index: 9;
+  top: 16px;
+  /* Beside the language switch, 98px wide: at the top left, it would touch the title on a short screen. */
+  right: calc(clamp(16px, 5.5vw, 84px) + 98px + 10px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #6e7891;
+  border-radius: 22px;
+  background: var(--paper);
+}
+.home svg {
+  width: 32px;
+}
+.home .back {
+  width: 9px;
+  transition: transform 0.2s;
+}
+.home:hover .back {
+  transform: translateX(-2px);
+}
+.home:active {
+  scale: 0.97;
+}
+.home:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
 .language {
   position: absolute;
   z-index: 9;
@@ -256,6 +289,14 @@
     --mw: 1240px;
     height: auto;
     min-height: 0;
+  }
+  .home {
+    left: clamp(16px, 5.5vw, 84px);
+    right: auto;
+  }
+  /* The name starts under the way back and the language switch. */
+  .intro {
+    padding-top: 76px;
   }
   .mapbox {
     overflow-x: auto;

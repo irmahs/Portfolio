@@ -10,6 +10,7 @@ My portfolio as a paper map: it unfolds, follows the cities I have lived in, and
 - **What I've worked on:** a ticket for each job
 - **What I've built:** Tournament Leaderboard, and a passport with a stamp for each app
 - **Where next?:** three cards (past, present, future), then how to reach me
+- **The gecko**, beside the language switch (top left on a phone): back to [irmahs.dev](https://irmahs.dev), in the same tab
 - English and French, with the matching CV. The choice is remembered.
 - Snow from December to February
 - No animations for visitors whose device asks for reduced motion

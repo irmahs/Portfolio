@@ -1,0 +1,11 @@
+---
+/** The way back to irmahs.dev, first on the page. It opens in the same tab, as irmahs.dev opened this page. */
+import { attr } from '../data/text';
+import { home } from '../data/site';
+import Art from './Art.astro';
+---
+
+<a class="home" href={home} {...attr('aria-label', { en: 'Back to irmahs.dev', fr: 'Retour à irmahs.dev' })}>
+  <Art name="icons/back" class="back" />
+  <Art name="gecko" />
+</a>
