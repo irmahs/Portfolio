@@ -1,141 +1,254 @@
-import { type Ledge, type Space, shape } from './ledges';
+/** One long heap on an edge of the page. It only grows where something lands on it. */
 
-type Point = readonly [x: number, y: number];
-
-/** A soft line through the middle of each pair of points. */
-function line(points: Point[]) {
-  const [first, ...rest] = points;
-  const last = rest.pop()!;
-  const bends = rest.map(([x, y], i) => {
-    const [nextX, nextY] = rest[i + 1] ?? last;
-    return `Q${x.toFixed(1)} ${y.toFixed(1)} ${((x + nextX) / 2).toFixed(1)} ${((y + nextY) / 2).toFixed(1)}`;
-  });
-  return `L${first.map((n) => n.toFixed(1)).join(' ')}${bends.join('')}L${last.map((n) => n.toFixed(1)).join(' ')}`;
-}
-
-/** The height of a line of points at x. */
-function heightAt(points: Point[], x: number) {
-  const next = Math.max(
-    1,
-    points.findIndex(([end]) => end >= x),
-  );
-  const [[fromX, fromY], [toX, toY]] = [points[next - 1], points[next]];
-  return fromY + ((toY - fromY) * (x - fromX)) / (toX - fromX);
-}
-
-/** Two layers of cut paper, one behind the other. */
-function paper({ width, depth, most, roll }: Space, [behind, front]: Colors) {
-  const points = (size: number, height: (x: number, end: boolean) => number) => {
-    const count = Math.max(3, Math.round(width / size));
-    return Array.from({ length: count + 1 }, (_, i): Point => {
-      const end = i === 0 || i === count;
-      const x = ((end ? i : i + (roll() - 0.5) * 0.6) * width) / count;
-      return [x, height(x, end)];
-    });
-  };
-  const heaps = (deep: number) =>
-    points(14 + depth * 1.5, (x, end) => -deep * most(x) * (end ? 0.6 : 0.4 + 0.6 * roll()));
-  // The lower edge hangs over the element a little.
-  const hang = Math.min(9, depth * 0.55);
-  const bottom = points(11 + depth * 0.6, () => hang * (0.05 + 0.95 * roll()));
-
-  const layer = (top: Point[], drop: number, color: string) => {
-    const under = line(bottom.map(([x, y]): Point => [x, y + drop]).reverse());
-    return shape('path', { d: `M0 0${line(top)}L${width} 0${under}Z`, fill: color });
-  };
-  // The paper behind also shows a little below the one in front, as its shadow.
-  const back = layer(heaps(depth), 1.5, behind);
-  const top = heaps(depth * 0.76);
-  return { back, front: layer(top, 0, front), top, bottom };
-}
-
-type Colors = readonly [behind: string, front: string];
-
-interface Extras {
-  /** A few of these lie on top, such as leaves. */
-  pictures?: HTMLCanvasElement[];
+export interface Look {
+  colors: readonly [behind: string, front: string];
+  /** Some of what lands stays on top, such as leaves. The rest sinks in. */
+  keeps?: boolean;
   /** Melts, and runs down over the element. */
   drips?: boolean;
 }
 
-/** How far something has come that starts late, from 0 to 1. */
-const since = (start: number, grown: number) => Math.min(1, Math.max(0, (grown - start) / (1 - start)));
+export interface Bank {
+  /** How deep the heap gets, in pixels. */
+  depth: number;
+  /** Carries on to the next element instead of thinning out at the ends. */
+  joined?: boolean;
+}
 
-/** One long heap that grows from the edge up. */
-export function heap(colors: Colors, { pictures = [], drips = false }: Extras = {}): Ledge {
-  const links = pictures.map((one) => one.toDataURL());
-  return (svg, space) => {
-    const { width, depth, roll } = space;
-    const { back, front, top, bottom } = paper(space, colors);
-    const steps = [
-      (grown: number) => {
-        for (const layer of [back, front]) layer.setAttribute('transform', `scale(1 ${grown.toFixed(4)})`);
-      },
-    ];
-    /** Spots along the ledge, about this far apart. */
-    const spots = (apart: number, inset: number) => {
-      const count = Math.max(1, Math.round((width - inset * 2) / apart));
-      return Array.from(
-        { length: count },
-        (_, i) => inset + ((i + 0.15 + 0.7 * roll()) * (width - inset * 2)) / count,
-      );
-    };
+/** Something that has just come down. */
+export interface Landed {
+  link: string;
+  /** In pixels. */
+  size: number;
+  /** In radians. */
+  turn: number;
+  /** How much of its width shows, from 0 to 1. */
+  squash: number;
+  opacity: number;
+}
 
-    /** Drops that melt out of the lower edge and run down, longer and longer. */
-    const melt = (color: string, apart: number, longest: number) =>
-      spots(apart, 8).map((x) => {
-        const half = (1.8 + depth * 0.06) * (0.7 + 0.6 * roll());
-        const long = longest * (0.25 + 0.75 * roll());
-        const start = 0.1 + 0.4 * roll();
-        const edge = heightAt(bottom, x);
-        const drop = shape('path', { fill: color });
-        steps.push((grown) => {
-          const from = edge * grown - 1.5;
-          const run = long * since(start, grown);
-          const bend = Math.min(half * 2.5, run);
-          const [left, right] = [x - half, x + half];
-          const path = [
-            `M${left - half * 1.8} ${from}Q${left} ${from} ${left} ${from + bend}V${from + run}`,
-            `A${half} ${half} 0 0 0 ${right} ${from + run}V${from + bend}Q${right} ${from} ${right + half * 1.8} ${from}Z`,
-          ];
-          drop.setAttribute('d', run ? path.join('').replace(/\.\d+/g, (digits) => digits.slice(0, 3)) : '');
-        });
-        return drop;
-      });
+interface Resting extends Landed {
+  /** Where it lies along the edge, from 0 to 1. */
+  at: number;
+  stays: boolean;
+  age: number;
+  element: SVGImageElement;
+}
 
-    /** Pieces that land here and there, then rise with the heap. */
-    const wide = Math.min(30, 12 + depth * 0.4);
-    const pieces = spots(wide * 1.9, wide * 0.6).map((x, i) => {
-      // Every other one is stuck behind the front layer.
-      const stuck = i % 2 === 0;
-      const size = ((wide / 2) * (0.85 + 0.3 * roll())).toFixed(2);
-      const turn = Math.round(roll() * 360);
-      const start = 0.15 + 0.6 * roll();
-      const y = heightAt(top, x);
-      const lift = wide * (stuck ? -0.22 : 0.05);
-      const href = links[Math.floor(roll() * links.length)];
-      const piece = shape('image', { x: '-1', y: '-1', width: '2', height: '2' });
-      if (href) piece.setAttribute('href', href);
-      steps.push((grown) => {
-        // It comes down the last bit of the way, then rests.
-        const landed = Math.min(1, since(start, grown) * 12);
-        const height = y * grown + lift - (1 - landed) * wide;
-        piece.setAttribute('opacity', landed.toFixed(2));
-        piece.setAttribute(
-          'transform',
-          `translate(${x.toFixed(1)} ${height.toFixed(1)}) rotate(${turn}) scale(${size})`,
-        );
-      });
-      return { piece, stuck };
+type Point = readonly [x: number, y: number];
+
+/** Pixels between two points of the outline. */
+const STEP = 7;
+/** Seconds: how gently the heap swells after a landing, and how long a piece takes to sink in. */
+const SWELL = 0.9;
+const SINK = 1.6;
+/** Seconds between two drawings of a heap. It moves too slowly to need more. */
+const PAUSE = 0.045;
+
+function shape<K extends keyof SVGElementTagNameMap>(name: K, attributes: Record<string, string> = {}) {
+  const element = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  return element;
+}
+
+/** Numbers from 0 to 1 that look random but are the same each time, so a heap keeps its look on resize. */
+function dice(seed: number) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+}
+
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+/** The value at a place between two items of a list. */
+function between(list: number[], place: number) {
+  const at = Math.min(list.length - 1, Math.max(0, place));
+  const before = Math.floor(at);
+  const after = Math.min(list.length - 1, before + 1);
+  return list[before] + (list[after] - list[before]) * (at - before);
+}
+
+/** A soft line through the middle of each pair of points. */
+function line(points: Point[]) {
+  return points
+    .map(([x, y], i) => {
+      const [nextX, nextY] = points[i + 1] ?? [x, y];
+      return `Q${x.toFixed(1)} ${y.toFixed(1)} ${((x + nextX) / 2).toFixed(1)} ${((y + nextY) / 2).toFixed(1)}`;
+    })
+    .join('');
+}
+
+/** What a full heap looks like, as heights every few pixels. */
+function plan(width: number, { depth, joined }: Bank, roll: () => number) {
+  const count = Math.max(4, Math.ceil(width / STEP));
+  /** Soft waves, about this long. */
+  const waves = (long: number, height: () => number) => {
+    const tops = Array.from({ length: Math.max(3, Math.round(width / long)) + 1 }, height);
+    return Array.from({ length: count + 1 }, (_, i) => {
+      const at = (i / count) * (tops.length - 1);
+      const part = at % 1;
+      return between(tops, Math.floor(at) + (1 - Math.cos(part * Math.PI)) / 2);
     });
+  };
+  const ends = (heights: number[]) =>
+    heights.map((height, i) => {
+      const end = (Math.min(i, count - i) / count) * width;
+      return joined ? height : height * Math.sqrt(clamp(end / depth));
+    });
+  const hang = Math.min(9, depth * 0.55);
+  return {
+    count,
+    behind: ends(waves(14 + depth * 1.5, () => depth * (0.4 + 0.55 * roll()))),
+    front: ends(waves(14 + depth * 1.5, () => depth * 0.76 * (0.4 + 0.55 * roll()))),
+    // The lower edge hangs over the element a little.
+    low: waves(11 + depth * 0.6, () => hang * (0.1 + 0.9 * roll())),
+  };
+}
 
-    const part = (stuck: boolean) => pieces.filter((one) => one.stuck === stuck).map(({ piece }) => piece);
-    if (drips) svg.append(...melt(colors[0], depth * 2.4 + 14, depth * 0.95));
-    svg.append(back);
-    if (links.length) svg.append(...part(true));
-    if (drips) svg.append(...melt(colors[1], depth * 1.3 + 10, depth * 0.8));
-    svg.append(front);
-    if (links.length) svg.append(...part(false));
-    return (grown) => steps.forEach((step) => step(grown));
+export function heap(svg: SVGSVGElement, bank: Bank, { colors, keeps, drips }: Look, seed: number) {
+  const { depth } = bank;
+  const layers = colors.map((fill) => ({ runs: shape('g', { fill }), paper: shape('path', { fill }) }));
+  const [stuck, loose] = [shape('g'), shape('g')];
+  svg.append(layers[0].runs, layers[0].paper, stuck, layers[1].runs, layers[1].paper, loose);
+
+  let width = 0;
+  let full = plan(1, bank, dice(seed));
+  /** How much of the full heap is there at each point, from 0 to 1, and how much it is swelling to. */
+  let grown = [0];
+  let goal = [0];
+  let resting: Resting[] = [];
+  let drops: { x: number; half: number; long: number; start: number; element: SVGPathElement }[] = [];
+  let busy = false;
+  let waited = 0;
+
+  const place = (x: number) => (x / width) * full.count;
+  const surface = (x: number) => between(full.front, place(x)) * between(grown, place(x));
+
+  /** Drops that melt out of the lower edge, about this far apart. */
+  function melt(into: SVGGElement, apart: number, longest: number, roll: () => number) {
+    const count = Math.max(1, Math.round((width - 16) / apart));
+    return Array.from({ length: count }, (_, i) => {
+      const element = shape('path');
+      into.append(element);
+      return {
+        element,
+        x: 8 + ((i + 0.15 + 0.7 * roll()) * (width - 16)) / count,
+        half: (1.8 + depth * 0.06) * (0.7 + 0.6 * roll()),
+        long: longest * (0.25 + 0.75 * roll()),
+        start: 0.25 + 0.35 * roll(),
+      };
+    });
+  }
+
+  function draw() {
+    const outline = (heights: number[], drop: number) => {
+      const x = (i: number) => (i / full.count) * width;
+      const top = heights.map((height, i): Point => [x(i), -height * grown[i]]);
+      const under = full.low.map((low, i): Point => [x(i), (low + drop) * grown[i]]).reverse();
+      return `M0 ${top[0][1].toFixed(1)}${line(top)}L${width} ${under[0][1].toFixed(1)}${line(under)}Z`;
+    };
+    // The paper behind also shows a little below the one in front, as its shadow.
+    layers[0].paper.setAttribute('d', outline(full.behind, 1.5));
+    layers[1].paper.setAttribute('d', outline(full.front, 0));
+
+    for (const { x, half, long, start, element } of drops) {
+      const here = between(grown, place(x));
+      const run = long * clamp((here - start) / (1 - start));
+      const from = between(full.low, place(x)) * here - 1.5;
+      const bend = Math.min(half * 2.5, run);
+      const [left, right] = [x - half, x + half];
+      const path = [
+        `M${left - half * 1.8} ${from}Q${left} ${from} ${left} ${from + bend}V${from + run}`,
+        `A${half} ${half} 0 0 0 ${right} ${from + run}V${from + bend}Q${right} ${from} ${right + half * 1.8} ${from}Z`,
+      ];
+      element.setAttribute('d', run ? path.join('').replace(/\.\d+/g, (digits) => digits.slice(0, 3)) : '');
+    }
+
+    // On a small heap, what stays gets a little smaller.
+    const most = 16 + depth * 0.5;
+    for (const { at, size, turn, squash, opacity, stays, age, element } of resting) {
+      const x = at * width;
+      const sunk = stays ? 0 : clamp(age / SINK);
+      const across = (size > most ? most + (size - most) * Math.exp(-age * 3) : size) / 2;
+      const y = -surface(x) + sunk * across;
+      const angle = ((turn * 180) / Math.PI).toFixed(0);
+      element.setAttribute(
+        'transform',
+        `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle}) scale(${(across * squash).toFixed(2)} ${across.toFixed(2)})`,
+      );
+      element.setAttribute('opacity', (opacity * (1 - sunk)).toFixed(2));
+    }
+  }
+
+  return {
+    surface,
+    /** How full it is at x, from 0 to 1. */
+    fullness: (x: number) => between(goal, place(x)),
+
+    resize(to: number) {
+      if (!to || to === width) return;
+      width = to;
+      const roll = dice(seed);
+      full = plan(width, bank, roll);
+      const stretch = (list: number[]) =>
+        Array.from({ length: full.count + 1 }, (_, i) => between(list, (i / full.count) * (list.length - 1)));
+      grown = stretch(grown);
+      goal = stretch(goal);
+      if (drips) {
+        for (const { runs } of layers) runs.replaceChildren();
+        drops = [
+          ...melt(layers[0].runs, depth * 2.4 + 14, depth * 0.95, roll),
+          ...melt(layers[1].runs, depth * 1.3 + 10, depth * 0.8, roll),
+        ];
+      }
+      draw();
+    },
+
+    /** Swells around x, which can be a little past the end, on the element next to it. */
+    swell(x: number, size: number) {
+      const reach = 26 + depth * 1.1;
+      const strength = Math.min(0.7, 0.22 + size / 55);
+      goal = goal.map((now, i) => {
+        const away = ((i / full.count) * width - x) / reach;
+        const next = 1 - (1 - now) * (1 - strength * Math.exp(-away * away));
+        return next > 0.96 ? 1 : next;
+      });
+      busy = true;
+    },
+
+    rest(x: number, landed: Landed) {
+      const kept = resting.filter(({ stays }) => stays);
+      const room = 16 + depth * 0.55;
+      const stays = !!keeps && kept.every(({ at }) => Math.abs(at * width - x) > room);
+      const element = shape('image', { href: landed.link, x: '-1', y: '-1', width: '2', height: '2' });
+      // Every other one that stays is stuck behind the front layer, and what sinks in goes there too.
+      (stays && kept.length % 2 ? loose : stuck).append(element);
+      resting.push({ ...landed, at: x / width, stays, age: 0, element });
+      busy = true;
+    },
+
+    step(passed: number) {
+      if (!busy) return;
+      waited += passed;
+      if (waited < PAUSE) return;
+      const seconds = waited;
+      waited = 0;
+      const ease = 1 - Math.exp(-seconds / SWELL);
+      let moving = false;
+      grown = grown.map((now, i) => {
+        if (goal[i] - now < 0.002) return goal[i];
+        moving = true;
+        return now + (goal[i] - now) * ease;
+      });
+      for (const one of resting) {
+        one.age += seconds;
+        if (one.age < SINK) moving = true;
+        else if (!one.stays) one.element.remove();
+      }
+      resting = resting.filter(({ stays, age }) => stays || age < SINK);
+      busy = moving;
+      draw();
+    },
   };
 }

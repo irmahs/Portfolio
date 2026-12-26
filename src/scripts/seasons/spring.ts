@@ -1,5 +1,5 @@
 import { type Air, picture } from './air';
-import { heap } from './heap';
+import type { Look } from './heap';
 import { fold } from './paper';
 
 /** A cherry blossom: five petals, each with a notch at its tip. */
@@ -41,7 +41,6 @@ const air: Air = {
   opacity: [0.75, 1],
 };
 
-export const spring = {
-  air,
-  ledge: heap(['#fbb4c7', '#ffdbe5'], { pictures: [blossom, petal] }),
-};
+const look: Look = { colors: ['#fbb4c7', '#ffdbe5'], keeps: true };
+
+export const spring = { air, look };

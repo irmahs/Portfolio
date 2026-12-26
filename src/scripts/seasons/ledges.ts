@@ -1,16 +1,13 @@
 import '../../styles/ledges.css';
-import { PAGE, curve, gsap } from '../motion';
+import { PAGE, gsap } from '../motion';
 import { findAll, root } from '../page';
+import { type Bank, type Landed, type Look, heap } from './heap';
 
-/** The edges of the page where things settle or grow. */
-interface Place {
+/** The edges of the page where things settle. */
+interface Place extends Bank {
   on: string;
-  /** How deep it gets, in pixels. */
-  depth: number;
   /** For an element with a gap or a cut corner: a class that places the ledge, see ledges.css. */
   part?: string;
-  /** Carries on to the next element instead of thinning out at the ends. */
-  joined?: boolean;
 }
 
 const PLACES: Place[] = [
@@ -26,74 +23,106 @@ const PLACES: Place[] = [
   { on: '.contact', depth: 58, part: 'ground', joined: true },
 ];
 
-export interface Space {
-  width: number;
-  depth: number;
-  /** How high things pile up at this point along the ledge, from 0 to 1: less near a free end. */
-  most: (x: number) => number;
-  /** A number from 0 to 1 that looks random but is the same each time, so a ledge keeps its look on resize. */
-  roll: () => number;
+const SVG = 'http://www.w3.org/2000/svg';
+
+interface Ledge {
+  heap: ReturnType<typeof heap>;
+  joined: boolean;
+  /** Two dots at the ends of the edge, to find it on the screen even when the element leans. */
+  ends: SVGRectElement[];
+  /** Where the edge is on the screen now. */
+  left: number;
+  right: number;
+  leftY: number;
+  rightY: number;
 }
 
-/**
- * Draws what is on a ledge, then returns how to show it as far as it has grown, from 0 to 1. The edge of the
- * element is at y = 0, and up is negative.
- */
-export type Ledge = (ledge: SVGSVGElement, space: Space) => (grown: number) => void;
+const heightAt = ({ left, right, leftY, rightY }: Ledge, x: number) =>
+  leftY + ((rightY - leftY) * (x - left)) / (right - left);
 
-/** Quick at first, so that it shows, then slower and slower. */
-const GROW = curve(0.15, 0.6, 0.35, 1);
+export function settle(look: Look) {
+  const ledges = new Map<Element, Ledge>();
+  const visible = new Set<Ledge>();
+  let ready = false;
 
-function dice(seed: number) {
-  return () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
-}
-
-export function shape<K extends keyof SVGElementTagNameMap>(name: K, attributes: Record<string, string>) {
-  const element = document.createElementNS('http://www.w3.org/2000/svg', name);
-  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
-  return element;
-}
-
-export function settle(draw: Ledge) {
-  const grow = new Map<Element, () => void>();
-  const redraw = new Map<Element, () => void>();
   const seen = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      seen.unobserve(target);
-      grow.get(target)!();
+      visible[isIntersecting ? 'add' : 'delete'](ledges.get(target)!);
     }
   });
-  const sizes = new ResizeObserver((entries) => entries.forEach(({ target }) => redraw.get(target)!()));
+  const sizes = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const width = parseFloat(getComputedStyle(target).width) || 0;
+      const ledge = ledges.get(target)!;
+      ledge.heap.resize(width);
+      ledge.ends[1].setAttribute('x', `${width}`);
+    }
+  });
 
-  for (const { on, depth, part = '', joined } of PLACES) {
+  for (const { on, part = '', ...bank } of PLACES) {
     for (const element of findAll(on)) {
-      const ledge = shape('svg', { class: `ledge ${part}`, 'aria-hidden': 'true' });
-      const seed = 97 + redraw.size * 7919;
-      const now = { grown: 0 };
-      let show: ReturnType<Ledge> | undefined;
-      element.append(ledge);
-
-      redraw.set(ledge, () => {
-        const width = parseFloat(getComputedStyle(ledge).width);
-        if (!width) return;
-        const most = (x: number) =>
-          joined ? 1 : Math.sqrt(Math.min(1, Math.max(0, Math.min(x, width - x)) / depth));
-        ledge.replaceChildren();
-        show = draw(ledge, { width, depth, most, roll: dice(seed) });
-        show(now.grown);
+      const svg = document.createElementNS(SVG, 'svg');
+      svg.setAttribute('class', `ledge ${part}`);
+      svg.setAttribute('aria-hidden', 'true');
+      const ends = [0, 1].map(() => {
+        const end = document.createElementNS(SVG, 'rect');
+        end.setAttribute('width', '0.01');
+        end.setAttribute('height', '0.01');
+        end.setAttribute('fill', 'none');
+        return end;
       });
-      grow.set(ledge, () => {
-        gsap.to(now, { grown: 1, duration: 24, ease: GROW, onUpdate: () => show?.(now.grown) });
-      });
-      sizes.observe(ledge);
+      const pile = heap(svg, bank, look, 97 + ledges.size * 7919);
+      svg.append(...ends);
+      element.append(svg);
+      ledges.set(svg, { heap: pile, joined: !!bank.joined, ends, left: 0, right: 0, leftY: 0, rightY: 0 });
+      sizes.observe(svg);
+      seen.observe(svg);
     }
   }
 
   // Nothing settles on the page while it is still opening.
-  const opening = root.classList.contains('opening');
-  gsap.delayedCall(opening ? PAGE + 1.5 : 0, () => grow.forEach((_, ledge) => seen.observe(ledge)));
+  gsap.delayedCall(root.classList.contains('opening') ? PAGE + 1.5 : 0, () => (ready = true));
+
+  return {
+    /** Before each picture: finds the edges on the screen, and lets the heaps swell. */
+    step(seconds: number) {
+      for (const ledge of visible) {
+        const [left, right] = ledge.ends.map((end) => end.getBoundingClientRect());
+        Object.assign(ledge, { left: left.left, leftY: left.top, right: right.left, rightY: right.top });
+      }
+      for (const { heap } of visible) heap.step(seconds);
+    },
+
+    /** Whether what fell between these two heights lands on an edge there, instead of falling past in front. */
+    catch(x: number, from: number, to: number, landed: Landed) {
+      if (!ready) return false;
+      for (const ledge of visible) {
+        if (x < ledge.left || x > ledge.right || ledge.right - ledge.left < 1) continue;
+        const top = heightAt(ledge, x) - ledge.heap.surface(x - ledge.left);
+        if (from >= top || to < top) continue;
+        // The fuller the heap, the more falls past.
+        if (Math.random() > 0.7 - 0.35 * ledge.heap.fullness(x - ledge.left)) continue;
+        ledge.heap.rest(x - ledge.left, landed);
+        ledge.heap.swell(x - ledge.left, landed.size);
+        // Next to the end of a panel, the heap swells on the panel beside it too.
+        for (const next of visible) {
+          if (next === ledge || !next.joined || !ledge.joined) continue;
+          if (Math.abs(heightAt(next, next.left) - heightAt(ledge, x)) > 40) continue;
+          next.heap.swell(x - next.left, landed.size);
+        }
+        return true;
+      }
+      return false;
+    },
+
+    /** A place on an edge that still has room, for a new piece to fall towards. */
+    aim() {
+      const all = [...visible];
+      const ledge = all[Math.floor(Math.random() * all.length)];
+      if (!ready || !ledge) return;
+      const x = ledge.left + Math.random() * (ledge.right - ledge.left);
+      if (x < 0 || x > innerWidth || ledge.heap.fullness(x - ledge.left) > 0.8) return;
+      return { x, y: heightAt(ledge, x) };
+    },
+  };
 }

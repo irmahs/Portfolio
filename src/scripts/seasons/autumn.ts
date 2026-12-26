@@ -1,5 +1,5 @@
 import type { Air } from './air';
-import { heap } from './heap';
+import type { Look } from './heap';
 import { type Fold, folded } from './paper';
 
 const stem = (color: string): Fold => ['M0 0.5L-0.05 0.5L-0.04 1L0 1Z', color, color];
@@ -29,7 +29,6 @@ const air: Air = {
   opacity: [0.8, 1],
 };
 
-export const autumn = {
-  air,
-  ledge: heap(['#a85c26', '#d98b40'], { pictures: leaves }),
-};
+const look: Look = { colors: ['#a85c26', '#d98b40'], keeps: true };
+
+export const autumn = { air, look };
