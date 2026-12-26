@@ -44,21 +44,22 @@
     linear-gradient(90deg, #b9c1fa 0.025em, transparent 0) 0.05em 0 / 0.17em 100%, var(--paper);
   --print: #d92f6c;
   --face: 'Shrikhand', cursive;
-  --size: 0.98em;
+  --size: 1.1em;
   --drop: 0.03em;
+  padding-right: 0.15em;
   --cut: 0 4%, 96% 0, 100% 95%, 5% 100%;
   --tilt: -4deg;
-  text-transform: uppercase;
+  text-transform: uppercase; /* the only capital */
 }
 .scrap:nth-of-type(8n + 3) {
   --page: var(--ink);
   --print: var(--sun);
   --face: 'Rye', serif;
-  --size: 1.02em;
+  --size: 1.3em;
+  --drop: -0.1em;
   --cut: 3% 0, 88% 3%, 100% 14%, 97% 100%, 0 96%;
   --tilt: 3deg;
   --worn: 0.7em 0.4em;
-  text-transform: uppercase;
 }
 /* Dotted paper */
 .scrap:nth-of-type(8n + 4) {
@@ -86,7 +87,8 @@
   --page: url('../art/washi.svg') 0.04em 0 / 0.46em;
   --print: var(--ink);
   --face: 'Alfa Slab One', serif;
-  --size: 1.08em;
+  --size: 1.26em;
+  --drop: -0.03em;
   --cut:
     0% 4%, 4% 0%, 8% 4%, 12% 0%, 17% 4%, 21% 0%, 25% 4%, 29% 0%, 33% 4%, 38% 0%, 42% 4%, 46% 0%, 50% 4%,
     54% 0%, 58% 4%, 62% 0%, 67% 4%, 71% 0%, 75% 4%, 79% 0%, 83% 4%, 88% 0%, 92% 4%, 96% 0%, 100% 4%, 100% 96%,
@@ -95,7 +97,6 @@
     4% 100%, 0% 96%;
   --tilt: -4deg;
   --worn: 1.7em 0.9em;
-  text-transform: uppercase;
 }
 .scrap:nth-of-type(8n + 7) {
   --page: #f9a9bd;
