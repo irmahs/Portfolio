@@ -1,5 +1,6 @@
 import '../../styles/air.css';
 import { root } from '../page';
+import type { settle } from './ledges';
 
 /** A range: the value of what is far away, then of what is close by. */
 type Range = readonly [far: number, near: number];
@@ -8,9 +9,9 @@ export interface Piece {
   picture: HTMLCanvasElement;
   /** In pixels. */
   size: Range;
-  /** Turns by itself, in radians per second. Without it, the piece only leans with its path. */
+  /** Turns, in radians per second. */
   spin?: number;
-  /** How fast it turns over, or flaps its wings. */
+  /** How fast it turns over. */
   flip?: number;
 }
 
@@ -38,6 +39,8 @@ interface Flying {
   turn: number;
   flip: number;
   side: number;
+  /** Its height on the screen in the last picture. */
+  last: number;
 }
 
 const SPRITE = 96;
@@ -55,13 +58,17 @@ export function picture(draw: (context: CanvasRenderingContext2D) => void) {
 
 const between = ([far, near]: Range, how: number) => far + (near - far) * how;
 
-export function fill({ pieces, space, most, fall, drift = [0, 0], sway, swing, opacity }: Air) {
+export function fill(
+  { pieces, space, most, fall, drift = [0, 0], sway, swing, opacity }: Air,
+  ledges: ReturnType<typeof settle>,
+) {
   const canvas = document.createElement('canvas');
   canvas.className = 'air';
   canvas.setAttribute('aria-hidden', 'true');
   document.body.append(canvas);
 
   const context = canvas.getContext('2d')!;
+  const links = new Map(pieces.map(({ picture }) => [picture, picture.toDataURL()]));
   const edge = 1 + Math.max(...pieces.map(({ size }) => size[1])) / 2;
   let [width, height] = [0, 0];
   let flying: Flying[] = [];
@@ -85,7 +92,20 @@ export function fill({ pieces, space, most, fall, drift = [0, 0], sway, swing, o
       turn: Math.random() * Math.PI * 2,
       flip: Math.random() * Math.PI * 2,
       side: Math.random() < 0.5 ? -1 : 1,
+      last: Infinity,
     }));
+  }
+
+  /** Starts again above the screen, now and then right over an edge that still has room. */
+  function restart(one: Flying) {
+    one.y = -edge;
+    one.x = Math.random() * width;
+    one.last = Infinity;
+    const goal = Math.random() < 0.4 && ledges.aim();
+    if (!goal) return;
+    const seconds = (goal.y - one.y) / between(fall, one.near);
+    one.x =
+      goal.x - one.side * between(drift, one.near) * seconds - Math.sin(one.sway + swing * seconds) * sway;
   }
 
   let last = performance.now();
@@ -95,6 +115,7 @@ export function fill({ pieces, space, most, fall, drift = [0, 0], sway, swing, o
     last = now;
     requestAnimationFrame(move);
     if (root.classList.contains('plain')) return;
+    ledges.step(seconds);
     context.clearRect(0, 0, width, height);
     for (const one of flying) {
       const { piece, near, side } = one;
@@ -104,22 +125,24 @@ export function fill({ pieces, space, most, fall, drift = [0, 0], sway, swing, o
       one.sway += swing * seconds;
       one.turn += side * (piece.spin ?? 0) * seconds;
       one.flip += (piece.flip ?? 0) * seconds;
-      if (one.y > height + edge || one.y < -edge) {
-        one.y = one.y < 0 ? height + edge : -edge;
-        one.x = Math.random() * width;
-      }
-      // Whatever leaves on one side comes back on the other, past the reach of its swing.
-      const beyond = edge + sway;
-      if (across && (one.x > width + beyond || one.x < -beyond)) one.x = one.x < 0 ? width + beyond : -beyond;
+      if (one.y > height + edge) restart(one);
 
       const size = between(piece.size, near);
-      const lift = across ? Math.sin(one.sway * 1.7) * sway : 0;
-      context.globalAlpha = between(opacity, near);
+      const x = one.x + Math.sin(one.sway) * sway;
+      const squash = piece.flip ? 0.25 + 0.75 * Math.abs(Math.cos(one.flip)) : 1;
+      const turn = piece.spin ? one.turn : 0;
+      const landed = { link: links.get(piece.picture)!, size, turn, squash, opacity: between(opacity, near) };
+      if (ledges.catch(x, one.last, one.y, landed)) {
+        restart(one);
+        continue;
+      }
+      one.last = one.y;
+
+      context.globalAlpha = landed.opacity;
       context.save();
-      context.translate(one.x + Math.sin(one.sway) * sway, one.y + lift);
-      if (piece.spin) context.rotate(one.turn);
-      else if (across) context.rotate(side * 0.7 + Math.sin(one.sway) * 0.3);
-      if (piece.flip) context.scale(0.25 + 0.75 * Math.abs(Math.cos(one.flip)), 1);
+      context.translate(x, one.y);
+      context.rotate(turn);
+      context.scale(squash, 1);
       context.drawImage(piece.picture, -size / 2, -size / 2, size, size);
       context.restore();
     }

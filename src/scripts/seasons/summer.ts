@@ -1,5 +1,5 @@
 import { type Air, picture } from './air';
-import { heap } from './heap';
+import type { Look } from './heap';
 import { fold } from './paper';
 
 /** Half a slice of citrus fruit, cut side up. */
@@ -36,8 +36,7 @@ const air: Air = {
   opacity: [0.85, 1],
 };
 
-export const summer = {
-  air,
-  /** A slushy, that drips. */
-  ledge: heap(['#fbd04e', '#c0e68c'], { pictures: fruits, drips: true }),
-};
+/** A slushy, that drips. */
+const look: Look = { colors: ['#fbd04e', '#c0e68c'], keeps: true, drips: true };
+
+export const summer = { air, look };

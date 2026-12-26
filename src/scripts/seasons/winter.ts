@@ -1,5 +1,5 @@
 import { type Air, picture } from './air';
-import { heap } from './heap';
+import type { Look } from './heap';
 
 /** A round flake, with a blue rim so that it shows on the cream parts of the page too. */
 const round = picture((context) => {
@@ -42,4 +42,6 @@ const air: Air = {
   opacity: [0.55, 0.95],
 };
 
-export const winter = { air, ledge: heap(['#bccaf6', '#fff']) };
+const look: Look = { colors: ['#bccaf6', '#fff'] };
+
+export const winter = { air, look };
