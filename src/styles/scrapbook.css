@@ -100,7 +100,7 @@
 }
 .scrap:nth-of-type(8n + 7) {
   --page: #f9a9bd;
-  --print: var(--ink);
+  --print: #d92f6c;
   --face: 'Spicy Rice', cursive;
   --size: 1.04em;
   --drop: 0.02em;
