@@ -1,0 +1,133 @@
+/* A word in cut-out letters, on plain paper and notebook paper in turn */
+.scrapbook {
+  position: relative;
+  display: inline-block;
+  margin: 0.08em 0.06em 0;
+  white-space: nowrap;
+  font-size: 1.15em;
+  line-height: 1;
+  filter: drop-shadow(0 0.02em 0.02em rgba(34, 48, 94, 0.45));
+}
+.scrapbook .word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.scrap {
+  display: inline-grid;
+  place-items: center;
+  height: 1.2em;
+  margin-right: 0.035em;
+  padding: 0 0.09em;
+  vertical-align: middle;
+  background: var(--page);
+  color: var(--print);
+  clip-path: polygon(var(--cut));
+  transform: rotate(var(--tilt));
+}
+/* The print is worn: specks of paper show through it */
+.scrap::before {
+  content: attr(data-letter);
+  margin: -0.1em;
+  padding: 0.1em;
+  font: 400 var(--size) / 1 var(--face);
+  transform: translateY(var(--drop, 0));
+  -webkit-mask: url('../art/worn.svg') var(--worn, 0 0) / 2em;
+  mask: url('../art/worn.svg') var(--worn, 0 0) / 2em;
+}
+/* Grid paper */
+.scrap:nth-of-type(8n + 2) {
+  --page:
+    linear-gradient(#b9c1fa 0.025em, transparent 0) 0 0.05em / 100% 0.17em,
+    linear-gradient(90deg, #b9c1fa 0.025em, transparent 0) 0.05em 0 / 0.17em 100%, var(--paper);
+  --print: #d92f6c;
+  --face: 'Shrikhand', cursive;
+  --size: 1.1em;
+  --drop: 0.03em;
+  padding-right: 0.15em;
+  --cut: 0 4%, 96% 0, 100% 95%, 5% 100%;
+  --tilt: -4deg;
+  text-transform: uppercase; /* the only capital */
+}
+.scrap:nth-of-type(8n + 3) {
+  --page: var(--ink);
+  --print: var(--sun);
+  --face: 'Rye', serif;
+  --size: 1.3em;
+  --drop: -0.1em;
+  --cut: 3% 0, 88% 3%, 100% 14%, 97% 100%, 0 96%;
+  --tilt: 3deg;
+  --worn: 0.7em 0.4em;
+}
+/* Dotted paper */
+.scrap:nth-of-type(8n + 4) {
+  --page: radial-gradient(#fffdf6 0.032em, transparent 0.038em) 0.03em 0.02em / 0.17em 0.17em, var(--sun);
+  --print: var(--ink);
+  --face: 'Gravitas One', serif;
+  --size: 1em;
+  --drop: 0.03em;
+  --cut: 5% 3%, 100% 0, 95% 98%, 0 100%;
+  --tilt: -2deg;
+  --worn: 1.3em 0.2em;
+}
+.scrap:nth-of-type(8n + 5) {
+  --page: #4f5bd5;
+  --print: var(--paper);
+  --face: 'Lobster', cursive;
+  --size: 1.32em;
+  --drop: -0.08em;
+  --cut: 0 0, 97% 5%, 100% 88%, 90% 100%, 4% 96%;
+  --tilt: 5deg;
+  --worn: 0.3em 1.1em;
+}
+/* Washi tape: waves, zigzag ends */
+.scrap:nth-of-type(8n + 6) {
+  --page: url('../art/washi.svg') 0.04em 0 / 0.46em;
+  --print: var(--ink);
+  --face: 'Alfa Slab One', serif;
+  --size: 1.26em;
+  --drop: -0.03em;
+  --cut:
+    0% 4%, 4% 0%, 8% 4%, 12% 0%, 17% 4%, 21% 0%, 25% 4%, 29% 0%, 33% 4%, 38% 0%, 42% 4%, 46% 0%, 50% 4%,
+    54% 0%, 58% 4%, 62% 0%, 67% 4%, 71% 0%, 75% 4%, 79% 0%, 83% 4%, 88% 0%, 92% 4%, 96% 0%, 100% 4%, 100% 96%,
+    96% 100%, 92% 96%, 88% 100%, 83% 96%, 79% 100%, 75% 96%, 71% 100%, 67% 96%, 62% 100%, 58% 96%, 54% 100%,
+    50% 96%, 46% 100%, 42% 96%, 38% 100%, 33% 96%, 29% 100%, 25% 96%, 21% 100%, 17% 96%, 12% 100%, 8% 96%,
+    4% 100%, 0% 96%;
+  --tilt: -4deg;
+  --worn: 1.7em 0.9em;
+}
+.scrap:nth-of-type(8n + 7) {
+  --page: #f9a9bd;
+  --print: #d92f6c;
+  --face: 'Spicy Rice', cursive;
+  --size: 1.04em;
+  --drop: 0.02em;
+  --cut: 0 5%, 92% 0, 100% 97%, 10% 100%;
+  --tilt: 4deg;
+  --worn: 0.9em 1.6em;
+}
+/* Lined paper */
+.scrap:nth-of-type(8n + 8) {
+  --page:
+    linear-gradient(90deg, transparent 0.13em, #f08fa9 0.13em 0.155em, transparent 0),
+    repeating-linear-gradient(var(--paper) 0 0.18em, #b9c1fa 0.18em 0.205em);
+  --print: var(--ink);
+  --face: 'Ultra', serif;
+  --size: 1.1em;
+  --drop: -0.1em;
+  --cut: 2% 0, 100% 6%, 97% 94%, 0 100%;
+  --tilt: -3deg;
+  --worn: 1.5em 1.4em;
+}
+.scrap:nth-of-type(8n + 9) {
+  --page: var(--ink);
+  --print: #f9a9bd;
+  --face: 'Pacifico', cursive;
+  --size: 1.24em;
+  --drop: -0.13em;
+  --cut: 6% 0, 94% 4%, 100% 100%, 0 95%;
+  --tilt: 5deg;
+  --worn: 0.2em 0.6em;
+}

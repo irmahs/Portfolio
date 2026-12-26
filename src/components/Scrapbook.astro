@@ -1,0 +1,24 @@
+---
+/** A word in letters cut out of paper, each on its own scrap. Screen readers and copying get the plain word. */
+import '@fontsource/shrikhand/latin-400.css';
+import '@fontsource/rye/latin-400.css';
+import '@fontsource/gravitas-one/latin-400.css';
+import '@fontsource/lobster/latin-400.css';
+import '@fontsource/alfa-slab-one/latin-400.css';
+import '@fontsource/spicy-rice/latin-400.css';
+import '@fontsource/ultra/latin-400.css';
+import '@fontsource/pacifico/latin-400.css';
+import '../styles/scrapbook.css';
+
+interface Props {
+  word: string;
+}
+const { word } = Astro.props;
+---
+
+<span class="scrapbook">
+  <span class="word">{word}</span>
+  {[...word].map((letter) => (
+    <span class="scrap" data-letter={letter} aria-hidden="true" />
+  ))}
+</span>

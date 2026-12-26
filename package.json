@@ -11,6 +11,14 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource/alfa-slab-one": "^6.0.0",
+    "@fontsource/gravitas-one": "^6.0.0",
+    "@fontsource/lobster": "^6.0.0",
+    "@fontsource/pacifico": "^6.0.0",
+    "@fontsource/rye": "^6.0.0",
+    "@fontsource/shrikhand": "^6.0.0",
+    "@fontsource/spicy-rice": "^6.0.0",
+    "@fontsource/ultra": "^6.0.0",
     "@fontsource/zen-antique-soft": "^5.3.2",
     "@fontsource/zen-maru-gothic": "^5.3.2",
     "astro": "^7.5.3",

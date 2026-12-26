@@ -30,8 +30,13 @@ stamps.forEach((stamp, picked) =>
   }),
 );
 
-/** It waits shut, then opens once when the visitor reaches it, and the stamps land one by one. */
-if (!calm) {
+const phone = matchMedia('(max-width: 820px)').matches;
+
+/**
+ * It waits shut, then opens once when the visitor reaches it, and the stamps land one by one.
+ * On a phone it is open from the start.
+ */
+if (!calm && !phone) {
   const opening = gsap
     .timeline({
       paused: true,
@@ -40,7 +45,6 @@ if (!calm) {
         press(find('.visas .on'));
       },
     })
-    // passport.css decides what shut means: sideways on a wide screen, upwards on a phone.
     .fromTo(passport, { '--shut': 1 }, { '--shut': 0, duration: 1, ease: curve(0.2, 0, 0, 1) }, 0)
     .from(
       '.stamp-art',
