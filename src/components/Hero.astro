@@ -4,6 +4,7 @@ import { cv, cvLabel, name } from '../data/site';
 import { attr } from '../data/text';
 import { cities } from '../data/trip';
 import Art from './Art.astro';
+import HomeLink from './HomeLink.astro';
 import LanguageToggle from './LanguageToggle.astro';
 import Scene from './Scene.astro';
 import Scrapbook from './Scrapbook.astro';
@@ -14,6 +15,7 @@ import Unfold from './Unfold.astro';
 
 <div class="pin">
   <section class="hero">
+    <HomeLink />
     <LanguageToggle />
     <div class="intro">
       <h1 class="serif rise">{name}</h1>
