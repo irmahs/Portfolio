@@ -260,8 +260,9 @@
   .mapbox {
     overflow-x: auto;
     overflow-y: hidden;
-    padding-top: 26px;
-    margin-top: -26px;
+    /* Room above the map for the raised city and its snow. */
+    padding-top: 40px;
+    margin-top: -40px;
   }
   .story {
     margin-top: 0;

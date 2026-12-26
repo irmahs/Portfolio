@@ -1,5 +1,4 @@
-import { SETTLE, curve, gsap } from './motion';
-import { PAGE } from './opening';
+import { PAGE, SETTLE, curve, gsap } from './motion';
 import { calm, find, findAll } from './page';
 
 /** Seconds: when the first trip starts, once the map has unfolded, and how long each one takes. */

@@ -1,5 +1,4 @@
 .ticket {
-  --stub: clamp(300px, 31vw, 440px);
   display: flex;
   background: linear-gradient(90deg, transparent 0 50%, rgba(34, 48, 94, 0.04) 50%), var(--color);
   -webkit-mask:
@@ -25,8 +24,12 @@
   background: #fff1c2;
 }
 .tickets {
+  --stub: clamp(300px, 31vw, 440px);
   display: grid;
   gap: 20px;
+}
+.ticket-place {
+  position: relative;
 }
 .dates {
   margin: 0;
