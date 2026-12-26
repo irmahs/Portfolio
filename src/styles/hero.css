@@ -137,21 +137,35 @@
 .story p {
   text-wrap: pretty;
 }
-.home {
+/* The way back, the decorations and the language, side by side. */
+.home,
+.season,
+.language {
+  --edge: clamp(16px, 5.5vw, 84px);
   position: absolute;
   z-index: 9;
   top: 16px;
-  /* Beside the language switch, 98px wide: at the top left, it would touch the title on a short screen. */
-  right: calc(clamp(16px, 5.5vw, 84px) + 98px + 10px);
   display: flex;
   align-items: center;
-  gap: 8px;
   box-sizing: border-box;
   height: 44px;
-  padding: 0 12px;
   border: 1px solid #6e7891;
   border-radius: 22px;
   background: var(--paper);
+  cursor: pointer;
+}
+:is(.home, .season, .language):active {
+  scale: 0.97;
+}
+:is(.home, .season, .language):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.home {
+  /* Beside the two others, 152px with their gap: at the top left, it would touch the title on a short screen. */
+  right: calc(var(--edge) + 152px + 10px);
+  gap: 8px;
+  padding: 0 12px;
 }
 .home svg {
   width: 32px;
@@ -163,25 +177,42 @@
 .home:hover .back {
   transform: translateX(-2px);
 }
-.home:active {
-  scale: 0.97;
+.season {
+  right: calc(var(--edge) + 98px + 10px);
+  justify-content: center;
+  width: 44px;
+  padding: 0;
 }
-.home:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+.season svg {
+  width: 27px;
+  transition:
+    filter 0.2s,
+    opacity 0.2s;
+}
+/* Turned off: gray and crossed out. */
+.season[aria-pressed='false'] svg {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.season[aria-pressed='false']::after {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--paper);
+  rotate: 45deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .season {
+    display: none;
+  }
 }
 .language {
-  position: absolute;
-  z-index: 9;
-  top: 16px;
-  right: clamp(16px, 5.5vw, 84px);
-  display: flex;
-  height: 44px;
+  right: var(--edge);
+  align-items: stretch;
   padding: 3px;
-  border: 1px solid #6e7891;
-  border-radius: 22px;
-  background: var(--paper);
-  cursor: pointer;
 }
 .language::before {
   content: '';
@@ -216,13 +247,6 @@
 .to-fr .language .flag-fr svg,
 .language:hover svg {
   opacity: 1;
-}
-.language:active {
-  scale: 0.97;
-}
-.language:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
 }
 .intro {
   position: relative;
@@ -291,17 +315,17 @@
     min-height: 0;
   }
   .home {
-    left: clamp(16px, 5.5vw, 84px);
+    left: var(--edge);
     right: auto;
   }
-  /* The name starts under the way back and the language switch. */
+  /* The name starts under the row of buttons. */
   .intro {
     padding-top: 76px;
   }
   .mapbox {
     overflow-x: auto;
     overflow-y: hidden;
-    /* Room above the map for the raised city and its snow. */
+    /* Room above the map for the raised city and what lies on it. */
     padding-top: 40px;
     margin-top: -40px;
   }
