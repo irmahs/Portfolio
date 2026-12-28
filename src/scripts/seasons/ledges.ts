@@ -1,6 +1,6 @@
 import '../../styles/ledges.css';
-import { PAGE, gsap } from '../motion';
-import { findAll, root } from '../page';
+import { opened } from '../motion';
+import { findAll } from '../page';
 import { type Bank, type Landed, type Look, heap } from './heap';
 
 /** The edges of the page where things settle. */
@@ -41,6 +41,7 @@ const heightAt = ({ left, right, leftY, rightY }: Ledge, x: number) =>
   leftY + ((rightY - leftY) * (x - left)) / (right - left);
 
 export function settle(look: Look) {
+  const covers = look.turns?.covers();
   const ledges = new Map<Element, Ledge>();
   const visible = new Set<Ledge>();
   let ready = false;
@@ -71,7 +72,7 @@ export function settle(look: Look) {
         end.setAttribute('fill', 'none');
         return end;
       });
-      const pile = heap(svg, bank, look, 97 + ledges.size * 7919);
+      const pile = heap(svg, bank, { ...look, covers }, 97 + ledges.size * 7919);
       svg.append(...ends);
       element.append(svg);
       ledges.set(svg, { heap: pile, joined: !!bank.joined, ends, left: 0, right: 0, leftY: 0, rightY: 0 });
@@ -81,7 +82,7 @@ export function settle(look: Look) {
   }
 
   // Nothing settles on the page while it is still opening.
-  gsap.delayedCall(root.classList.contains('opening') ? PAGE + 1.5 : 0, () => (ready = true));
+  opened(1.5, () => (ready = true));
 
   return {
     /** Before each picture: finds the edges on the screen, and lets the heaps swell. */

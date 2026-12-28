@@ -1,11 +1,17 @@
+import { gsap } from '../motion';
+
 /** One long heap on an edge of the page. It only grows where something lands on it. */
 
 export interface Look {
   colors: readonly [behind: string, front: string];
-  /** Some of what lands stays on top, such as leaves. The rest sinks in. */
-  keeps?: boolean;
   /** Melts, and runs down over the element. */
   drips?: boolean;
+  /** Slowly turns into something else. */
+  turns?: {
+    colors: readonly [behind: string, front: string];
+    /** Makes fills that cover the heap one after the other. */
+    covers: () => string[];
+  };
 }
 
 export interface Bank {
@@ -25,12 +31,15 @@ export interface Landed {
   /** How much of its width shows, from 0 to 1. */
   squash: number;
   opacity: number;
+  /** Can stay on top, such as a leaf. The rest sinks in. */
+  stays: boolean;
+  /** How far the heap may have turned into something else by now, from 0 to 1. */
+  turned: number;
 }
 
 interface Resting extends Landed {
   /** Where it lies along the edge, from 0 to 1. */
   at: number;
-  stays: boolean;
   age: number;
   element: SVGImageElement;
 }
@@ -106,11 +115,17 @@ function plan(width: number, { depth, joined }: Bank, roll: () => number) {
   };
 }
 
-export function heap(svg: SVGSVGElement, bank: Bank, { colors, keeps, drips }: Look, seed: number) {
+export function heap(
+  svg: SVGSVGElement,
+  bank: Bank,
+  { colors, drips, turns, covers = [] }: Look & { covers?: string[] },
+  seed: number,
+) {
   const { depth } = bank;
   const layers = colors.map((fill) => ({ runs: shape('g', { fill }), paper: shape('path', { fill }) }));
   const [stuck, loose] = [shape('g'), shape('g')];
-  svg.append(layers[0].runs, layers[0].paper, stuck, layers[1].runs, layers[1].paper, loose);
+  const covered = covers.map((fill) => shape('path', { fill, opacity: '0' }));
+  svg.append(layers[0].runs, layers[0].paper, stuck, layers[1].runs, layers[1].paper, ...covered, loose);
 
   let width = 0;
   let full = plan(1, bank, dice(seed));
@@ -119,6 +134,9 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, keeps, drips }: L
   let goal = [0];
   let resting: Resting[] = [];
   let drops: { x: number; half: number; long: number; start: number; element: SVGPathElement }[] = [];
+  /** How much of it has turned into something else, from 0 to 1, and how much it is turning to. */
+  let turned = 0;
+  let turning = 0;
   let busy = false;
   let waited = 0;
 
@@ -150,7 +168,17 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, keeps, drips }: L
     };
     // The paper behind also shows a little below the one in front, as its shadow.
     layers[0].paper.setAttribute('d', outline(full.behind, 1.5));
-    layers[1].paper.setAttribute('d', outline(full.front, 0));
+    const front = outline(full.front, 0);
+    layers[1].paper.setAttribute('d', front);
+    if (turns && turned) {
+      layers.forEach(({ paper }, i) =>
+        paper.setAttribute('fill', gsap.utils.interpolate(colors[i], turns.colors[i], turned)),
+      );
+      covered.forEach((cover, i) => {
+        cover.setAttribute('d', front);
+        cover.setAttribute('opacity', clamp(turned * covered.length - i).toFixed(2));
+      });
+    }
 
     for (const { x, half, long, start, element } of drops) {
       const here = between(grown, place(x));
@@ -220,10 +248,11 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, keeps, drips }: L
     rest(x: number, landed: Landed) {
       const kept = resting.filter(({ stays }) => stays);
       const room = 16 + depth * 0.55;
-      const stays = !!keeps && kept.every(({ at }) => Math.abs(at * width - x) > room);
+      const stays = landed.stays && kept.every(({ at }) => Math.abs(at * width - x) > room);
       const element = shape('image', { href: landed.link, x: '-1', y: '-1', width: '2', height: '2' });
       // Every other one that stays is stuck behind the front layer, and what sinks in goes there too.
       (stays && kept.length % 2 ? loose : stuck).append(element);
+      turning += (landed.turned - turning) * 0.3;
       resting.push({ ...landed, at: x / width, stays, age: 0, element });
       busy = true;
     },
@@ -241,6 +270,7 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, keeps, drips }: L
         moving = true;
         return now + (goal[i] - now) * ease;
       });
+      turned += (turning - turned) * ease;
       for (const one of resting) {
         one.age += seconds;
         if (one.age < SINK) moving = true;

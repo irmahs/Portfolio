@@ -26,7 +26,7 @@ const citrus = (peel: string, light: string, dark: string) =>
 const fruits = [citrus('#fbc12f', '#fde07a', '#f9d04e'), citrus('#7cc36a', '#c5e89a', '#a5d777')];
 
 const air: Air = {
-  pieces: fruits.map((picture) => ({ picture, size: [17, 30], spin: 0.5 })),
+  pieces: fruits.map((picture) => ({ picture, size: [17, 30], spin: 0.5, stays: true })),
   space: 62_000,
   most: 21,
   fall: [26, 54],
@@ -37,6 +37,6 @@ const air: Air = {
 };
 
 /** A slushy, that drips. */
-const look: Look = { colors: ['#fbd04e', '#c0e68c'], keeps: true, drips: true };
+const look: Look = { colors: ['#fbd04e', '#c0e68c'], drips: true };
 
 export const summer = { air, look };

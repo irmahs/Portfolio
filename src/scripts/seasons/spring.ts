@@ -31,6 +31,7 @@ const air: Air = {
     size: [15, 28],
     spin: 0.7,
     flip: 1.4,
+    stays: true,
   })),
   space: 36_000,
   most: 36,
@@ -41,6 +42,6 @@ const air: Air = {
   opacity: [0.75, 1],
 };
 
-const look: Look = { colors: ['#fbb4c7', '#ffdbe5'], keeps: true };
+const look: Look = { colors: ['#fbb4c7', '#ffdbe5'] };
 
 export const spring = { air, look };

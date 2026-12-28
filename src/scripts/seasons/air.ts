@@ -13,6 +13,8 @@ export interface Piece {
   spin?: number;
   /** How fast it turns over. */
   flip?: number;
+  /** Some of these stay on top of the piles. */
+  stays?: boolean;
 }
 
 export interface Air {
@@ -27,10 +29,14 @@ export interface Air {
   sway: number;
   swing: number;
   opacity: Range;
+  /** Other pieces that slowly take over: from this share of all, to all of them after so many seconds. */
+  guests?: { pieces: Piece[]; from: number; takeover: number };
 }
 
 interface Flying {
   piece: Piece;
+  /** What it is as long as no guest takes its place. */
+  own: Piece;
   x: number;
   y: number;
   /** From 0, small, faint and slow, to 1, close by. */
@@ -59,7 +65,7 @@ export function picture(draw: (context: CanvasRenderingContext2D) => void) {
 const between = ([far, near]: Range, how: number) => far + (near - far) * how;
 
 export function fill(
-  { pieces, space, most, fall, drift = [0, 0], sway, swing, opacity }: Air,
+  { pieces, space, most, fall, drift = [0, 0], sway, swing, opacity, guests }: Air,
   ledges: ReturnType<typeof settle>,
 ) {
   const canvas = document.createElement('canvas');
@@ -68,10 +74,17 @@ export function fill(
   document.body.append(canvas);
 
   const context = canvas.getContext('2d')!;
-  const links = new Map(pieces.map(({ picture }) => [picture, picture.toDataURL()]));
-  const edge = 1 + Math.max(...pieces.map(({ size }) => size[1])) / 2;
+  const all = [...pieces, ...(guests?.pieces ?? [])];
+  const links = new Map(all.map(({ picture }) => [picture, picture.toDataURL()]));
+  const edge = 1 + Math.max(...all.map(({ size }) => size[1])) / 2;
   let [width, height] = [0, 0];
   let flying: Flying[] = [];
+  /** How long it has been falling, in seconds. */
+  let time = 0;
+
+  const share = () => (guests ? Math.min(1, guests.from + ((1 - guests.from) * time) / guests.takeover) : 0);
+  const pick = (own: Piece) =>
+    guests && Math.random() < share() ? guests.pieces[Math.floor(Math.random() * guests.pieces.length)] : own;
 
   function fit() {
     const sharpness = Math.min(devicePixelRatio, 2);
@@ -84,7 +97,8 @@ export function fill(
     if (sameWidth) return;
     const count = Math.min(most, Math.round((width * height) / space));
     flying = Array.from({ length: count }, (_, i) => ({
-      piece: pieces[i % pieces.length],
+      own: pieces[i % pieces.length],
+      piece: pick(pieces[i % pieces.length]),
       x: Math.random() * width,
       y: Math.random() * height,
       near: Math.random(),
@@ -101,6 +115,7 @@ export function fill(
     one.y = -edge;
     one.x = Math.random() * width;
     one.last = Infinity;
+    one.piece = pick(one.own);
     const goal = Math.random() < 0.4 && ledges.aim();
     if (!goal) return;
     const seconds = (goal.y - one.y) / between(fall, one.near);
@@ -115,6 +130,7 @@ export function fill(
     last = now;
     requestAnimationFrame(move);
     if (root.classList.contains('plain')) return;
+    time += seconds;
     ledges.step(seconds);
     context.clearRect(0, 0, width, height);
     for (const one of flying) {
@@ -131,7 +147,15 @@ export function fill(
       const x = one.x + Math.sin(one.sway) * sway;
       const squash = piece.flip ? 0.25 + 0.75 * Math.abs(Math.cos(one.flip)) : 1;
       const turn = piece.spin ? one.turn : 0;
-      const landed = { link: links.get(piece.picture)!, size, turn, squash, opacity: between(opacity, near) };
+      const landed = {
+        link: links.get(piece.picture)!,
+        size,
+        turn,
+        squash,
+        opacity: between(opacity, near),
+        stays: !!piece.stays,
+        turned: share(),
+      };
       if (ledges.catch(x, one.last, one.y, landed)) {
         restart(one);
         continue;
