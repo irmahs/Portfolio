@@ -13,6 +13,13 @@
 .ledge.cut-corner {
   width: calc(100% - 15px);
 }
+/* One heap over the whole map, which is wider than the screen on a phone. */
+.ledge.folds {
+  top: auto;
+  /* On a phone there is room above the map. */
+  bottom: calc(var(--h) - 1px);
+  width: var(--mw);
+}
 /* The round notch in the top edge of a ticket stays free. */
 .ledge.stub {
   width: calc(var(--stub) - 17px);

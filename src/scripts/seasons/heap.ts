@@ -58,6 +58,8 @@ const SINK = 1.6;
 /** Pixels between two places that can have their own color, and seconds that a drop of paint keeps spreading. */
 const BLOT = 12;
 const SPREAD = 5;
+/** How far a heap reaches across a fold of the edge below it, in points of the outline. */
+const FOLD = { above: 8, below: 4 };
 /** Seconds between two drawings of a heap. It moves too slowly to need more. */
 const PAUSE = 0.045;
 
@@ -65,6 +67,20 @@ function shape<K extends keyof SVGElementTagNameMap>(name: K, attributes: Record
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
   for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
   return element;
+}
+
+/** The highest places within this many points turned into gentle slopes, never below the line itself. Up is negative. */
+function drape(line: number[], points: number) {
+  const around = (list: number[], i: number) => list.slice(Math.max(0, i - points), i + points + 1);
+  const high = line.map((_, i) => Math.min(...around(line, i)));
+  // Twice half the way is softer than all of it at once.
+  const soft = (list: number[], half: number) =>
+    list.map((_, i) => {
+      const near = Array.from({ length: half * 2 + 1 }, (_, n) => between(list, i - half + n));
+      return near.reduce((sum, y) => sum + y) / near.length;
+    });
+  const half = Math.floor(points / 2);
+  return soft(soft(high, half), half);
 }
 
 /** Numbers from 0 to 1 that look random but are the same each time, so a heap keeps its look on resize. */
@@ -140,11 +156,16 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, drips }: Look, se
   let spreading: Drop[] = [];
   /** The color of each layer at places along the edge, once there is paint in the heap. */
   let colored: { gradient: SVGLinearGradientElement; blots: number[][] }[] = [];
+  /** The edge that the heap lies on, if it is not straight, and the slopes above and below that round it off. */
+  let edge = [0];
+  let slopes = { above: [0], below: [0] };
+  /** The top and the lower side of the front layer, as last drawn. */
+  let top = [0];
+  let under = [0];
   let busy = false;
   let waited = 0;
 
   const place = (x: number) => (x / width) * full.count;
-  const surface = (x: number) => between(full.front, place(x)) * between(grown, place(x));
 
   /** Drops that melt out of the lower edge, about this far apart. */
   function melt(into: SVGGElement, apart: number, longest: number, roll: () => number) {
@@ -199,15 +220,20 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, drips }: Look, se
   }
 
   function draw() {
+    const x = (i: number) => (i / full.count) * width;
+    // Even a thin heap already rounds off the edge.
+    const lie = (slope: number[], i: number) => edge[i] + (slope[i] - edge[i]) * clamp(grown[i] * 5);
+    const tops = (heights: number[]) => heights.map((height, i) => lie(slopes.above, i) - height * grown[i]);
     const outline = (heights: number[], drop: number) => {
-      const x = (i: number) => (i / full.count) * width;
-      const top = heights.map((height, i): Point => [x(i), -height * grown[i]]);
-      const under = full.low.map((low, i): Point => [x(i), (low + drop) * grown[i]]).reverse();
-      return `M0 ${top[0][1].toFixed(1)}${line(top)}L${width} ${under[0][1].toFixed(1)}${line(under)}Z`;
+      const over = heights.map((y, i): Point => [x(i), y]);
+      const back = under.map((y, i): Point => [x(i), y + drop * grown[i]]).reverse();
+      return `M0 ${over[0][1].toFixed(1)}${line(over)}L${width} ${back[0][1].toFixed(1)}${line(back)}Z`;
     };
+    top = tops(full.front);
+    under = full.low.map((low, i) => lie(slopes.below, i) + low * grown[i]);
     // The paper behind also shows a little below the one in front, as its shadow.
-    layers[0].paper.setAttribute('d', outline(full.behind, 1.5));
-    layers[1].paper.setAttribute('d', outline(full.front, 0));
+    layers[0].paper.setAttribute('d', outline(tops(full.behind), 1.5));
+    layers[1].paper.setAttribute('d', outline(top, 0));
 
     for (const { gradient, blots } of colored) {
       blots.forEach((color, i) =>
@@ -218,7 +244,7 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, drips }: Look, se
     for (const { x, half, long, start, element } of drops) {
       const here = between(grown, place(x));
       const run = long * clamp((here - start) / (1 - start));
-      const from = between(full.low, place(x)) * here - 1.5;
+      const from = between(under, place(x)) - 1.5;
       const bend = Math.min(half * 2.5, run);
       const [left, right] = [x - half, x + half];
       const path = [
@@ -234,7 +260,7 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, drips }: Look, se
       const x = at * width;
       const sunk = stays ? 0 : clamp(age / SINK);
       const across = (size > most ? most + (size - most) * Math.exp(-age * 3) : size) / 2;
-      const y = -surface(x) + sunk * across;
+      const y = between(top, place(x)) + sunk * across;
       const angle = ((turn * 180) / Math.PI).toFixed(0);
       element.setAttribute(
         'transform',
@@ -245,7 +271,8 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, drips }: Look, se
   }
 
   return {
-    surface,
+    /** The height of its surface at x, from the edge of the element. Up is negative. */
+    top: (x: number) => between(top, place(x)),
     /** How full it is at x, from 0 to 1. */
     fullness: (x: number) => between(goal, place(x)),
 
@@ -258,6 +285,8 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, drips }: Look, se
         Array.from({ length: full.count + 1 }, (_, i) => between(list, (i / full.count) * (list.length - 1)));
       grown = stretch(grown);
       goal = stretch(goal);
+      edge = stretch(edge);
+      slopes = { above: stretch(slopes.above), below: stretch(slopes.below) };
       if (colored.length) wet();
       if (drips) {
         for (const { runs } of layers) runs.replaceChildren();
@@ -266,6 +295,19 @@ export function heap(svg: SVGSVGElement, bank: Bank, { colors, drips }: Look, se
           ...melt(layers[1].runs, depth * 1.3 + 10, depth * 0.8, roll),
         ];
       }
+      draw();
+    },
+
+    /** Lies on an edge that is not straight, and that may move. */
+    follow(height: (x: number) => number) {
+      const now = edge.map((_, i) => height((i / full.count) * width));
+      if (now.every((y, i) => Math.abs(y - edge[i]) < 0.1)) return;
+      edge = now;
+      const below = drape(
+        now.map((y) => -y),
+        FOLD.below,
+      );
+      slopes = { above: drape(now, FOLD.above), below: below.map((y) => -y) };
       draw();
     },
 
