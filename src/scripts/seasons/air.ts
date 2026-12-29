@@ -1,5 +1,6 @@
 import '../../styles/air.css';
 import { root } from '../page';
+import type { Colors } from './heap';
 import type { settle } from './ledges';
 
 /** A range: the value of what is far away, then of what is close by. */
@@ -15,6 +16,8 @@ export interface Piece {
   flip?: number;
   /** Some of these stay on top of the piles. */
   stays?: boolean;
+  /** Colors the piles where it lands. */
+  paint?: Colors;
 }
 
 export interface Air {
@@ -154,7 +157,7 @@ export function fill(
         squash,
         opacity: between(opacity, near),
         stays: !!piece.stays,
-        turned: share(),
+        paint: piece.paint,
       };
       if (ledges.catch(x, one.last, one.y, landed)) {
         restart(one);

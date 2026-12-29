@@ -1,11 +1,13 @@
+import { gsap } from '../motion';
+
 /** One long heap on an edge of the page. It only grows where something lands on it. */
 
+export type Colors = readonly [behind: string, front: string];
+
 export interface Look {
-  colors: readonly [behind: string, front: string];
+  colors: Colors;
   /** Melts, and runs down over the element. */
   drips?: boolean;
-  /** Slowly turns into these colors. Makes them when the heaps are made. */
-  turns?: () => Look['colors'];
 }
 
 export interface Bank {
@@ -27,8 +29,8 @@ export interface Landed {
   opacity: number;
   /** Can stay on top, such as a leaf. The rest sinks in. */
   stays: boolean;
-  /** How far the heap may have turned into something else by now, from 0 to 1. */
-  turned: number;
+  /** Paint that comes off where it lands, like a wet brush in water. */
+  paint?: Colors;
 }
 
 interface Resting extends Landed {
@@ -38,6 +40,14 @@ interface Resting extends Landed {
   element: SVGImageElement;
 }
 
+/** A drop of paint that spreads through the heap. */
+interface Drop {
+  /** In pixels along the edge. */
+  x: number;
+  paint: number[][];
+  age: number;
+}
+
 type Point = readonly [x: number, y: number];
 
 /** Pixels between two points of the outline. */
@@ -45,6 +55,9 @@ const STEP = 7;
 /** Seconds: how gently the heap swells after a landing, and how long a piece takes to sink in. */
 const SWELL = 0.9;
 const SINK = 1.6;
+/** Pixels between two places that can have their own color, and seconds that a drop of paint keeps spreading. */
+const BLOT = 12;
+const SPREAD = 5;
 /** Seconds between two drawings of a heap. It moves too slowly to need more. */
 const PAUSE = 0.045;
 
@@ -109,23 +122,14 @@ function plan(width: number, { depth, joined }: Bank, roll: () => number) {
   };
 }
 
-export function heap(
-  svg: SVGSVGElement,
-  bank: Bank,
-  { colors, drips }: Look,
-  seed: number,
-  turns?: Look['colors'],
-) {
+export function heap(svg: SVGSVGElement, bank: Bank, { colors, drips }: Look, seed: number) {
   const { depth } = bank;
-  const layers = colors.map((fill, i) => ({
-    runs: shape('g', { fill }),
-    paper: shape('path', { fill }),
-    cover: turns && shape('path', { fill: turns[i], opacity: '0' }),
-  }));
+  const layers = colors.map((fill) => ({ runs: shape('g', { fill }), paper: shape('path', { fill }) }));
   const [stuck, loose] = [shape('g'), shape('g')];
-  const [behind, front] = layers.map(({ runs, paper, cover }) => [runs, paper, ...(cover ? [cover] : [])]);
-  svg.append(...behind, stuck, ...front, loose);
+  svg.append(layers[0].runs, layers[0].paper, stuck, layers[1].runs, layers[1].paper, loose);
 
+  /** How far around a landing the heap swells and takes on color. */
+  const reach = 26 + depth * 1.1;
   let width = 0;
   let full = plan(1, bank, dice(seed));
   /** How much of the full heap is there at each point, from 0 to 1, and how much it is swelling to. */
@@ -133,9 +137,9 @@ export function heap(
   let goal = [0];
   let resting: Resting[] = [];
   let drops: { x: number; half: number; long: number; start: number; element: SVGPathElement }[] = [];
-  /** How much of it has turned into something else, from 0 to 1, and how much it is turning to. */
-  let turned = 0;
-  let turning = 0;
+  let spreading: Drop[] = [];
+  /** The color of each layer at places along the edge, once there is paint in the heap. */
+  let colored: { gradient: SVGLinearGradientElement; blots: number[][] }[] = [];
   let busy = false;
   let waited = 0;
 
@@ -158,6 +162,42 @@ export function heap(
     });
   }
 
+  /** Gives each layer a color for every place along the edge, instead of a single one. */
+  function wet() {
+    const count = Math.max(2, Math.round(width / BLOT) + 1);
+    colored = layers.map(({ paper }, layer) => {
+      const id = `heap-${seed}-${layer}`;
+      const old = colored[layer];
+      old?.gradient.remove();
+      const gradient = shape('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x2: `${width}` });
+      const blots = Array.from({ length: count }, (_, i) => {
+        gradient.append(shape('stop', { offset: (i / (count - 1)).toFixed(4) }));
+        const before = old?.blots[Math.round((i / (count - 1)) * (old.blots.length - 1))];
+        return before ?? gsap.utils.splitColor(colors[layer]);
+      });
+      svg.append(gradient);
+      paper.setAttribute('fill', `url(#${id})`);
+      return { gradient, blots };
+    });
+  }
+
+  /** The drops of paint reach further and further, and turn what they reach into their color. */
+  function spread(seconds: number) {
+    for (const drop of spreading) {
+      drop.age += seconds;
+      const far = reach * (0.2 + 0.8 * Math.sqrt(clamp(drop.age / SPREAD)));
+      colored.forEach(({ blots }, layer) => {
+        blots.forEach((color, i) => {
+          const away = (i * width) / (blots.length - 1) - drop.x;
+          const soaked = 1 - Math.exp(-1.3 * seconds * Math.exp(-((away / far) ** 4)));
+          if (soaked < 0.001) return;
+          blots[i] = color.map((now, part) => now + (drop.paint[layer][part] - now) * soaked);
+        });
+      });
+    }
+    spreading = spreading.filter(({ age }) => age < SPREAD);
+  }
+
   function draw() {
     const outline = (heights: number[], drop: number) => {
       const x = (i: number) => (i / full.count) * width;
@@ -166,13 +206,14 @@ export function heap(
       return `M0 ${top[0][1].toFixed(1)}${line(top)}L${width} ${under[0][1].toFixed(1)}${line(under)}Z`;
     };
     // The paper behind also shows a little below the one in front, as its shadow.
-    const outlines = [outline(full.behind, 1.5), outline(full.front, 0)];
-    layers.forEach(({ paper, cover }, i) => {
-      paper.setAttribute('d', outlines[i]);
-      if (!cover || !turned) return;
-      cover.setAttribute('d', outlines[i]);
-      cover.setAttribute('opacity', turned.toFixed(3));
-    });
+    layers[0].paper.setAttribute('d', outline(full.behind, 1.5));
+    layers[1].paper.setAttribute('d', outline(full.front, 0));
+
+    for (const { gradient, blots } of colored) {
+      blots.forEach((color, i) =>
+        gradient.children[i].setAttribute('stop-color', `rgb(${color.map(Math.round).join()})`),
+      );
+    }
 
     for (const { x, half, long, start, element } of drops) {
       const here = between(grown, place(x));
@@ -217,6 +258,7 @@ export function heap(
         Array.from({ length: full.count + 1 }, (_, i) => between(list, (i / full.count) * (list.length - 1)));
       grown = stretch(grown);
       goal = stretch(goal);
+      if (colored.length) wet();
       if (drips) {
         for (const { runs } of layers) runs.replaceChildren();
         drops = [
@@ -227,9 +269,12 @@ export function heap(
       draw();
     },
 
-    /** Swells around x, which can be a little past the end, on the element next to it. */
-    swell(x: number, size: number) {
-      const reach = 26 + depth * 1.1;
+    /** Swells around x, and takes on its paint. It can be a little past the end, on the element next to it. */
+    swell(x: number, { size, paint }: Landed) {
+      if (paint && x > -reach && x < width + reach) {
+        if (!colored.length) wet();
+        spreading.push({ x, paint: paint.map((color) => gsap.utils.splitColor(color)), age: 0 });
+      }
       const strength = Math.min(0.7, 0.22 + size / 55);
       goal = goal.map((now, i) => {
         const away = ((i / full.count) * width - x) / reach;
@@ -246,7 +291,6 @@ export function heap(
       const element = shape('image', { href: landed.link, x: '-1', y: '-1', width: '2', height: '2' });
       // Every other one that stays is stuck behind the front layer, and what sinks in goes there too.
       (stays && kept.length % 2 ? loose : stuck).append(element);
-      turning += (landed.turned - turning) * 0.3;
       resting.push({ ...landed, at: x / width, stays, age: 0, element });
       busy = true;
     },
@@ -264,7 +308,8 @@ export function heap(
         moving = true;
         return now + (goal[i] - now) * ease;
       });
-      turned += (turning - turned) * ease;
+      spread(seconds);
+      if (spreading.length) moving = true;
       for (const one of resting) {
         one.age += seconds;
         if (one.age < SINK) moving = true;

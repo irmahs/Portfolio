@@ -17,22 +17,8 @@ export const confetti: Piece[] = COLORS.map(([light, dark]) => ({
   spin: 1.2,
   flip: 2.6,
   stays: true,
+  paint: [dark, light],
 }));
-
-/** All the colors, softly running into each other. They end as they start, to carry on from panel to panel. */
-export function blend() {
-  const names = ['confetti-behind', 'confetti-front'] as const;
-  const [front, behind] = [0, 1].map((shade) => [...COLORS, COLORS[0]].map((color) => color[shade]));
-  const gradients = [behind, front].map((colors, i) => {
-    const stops = colors.map((color, n) => `<stop offset="${n / COLORS.length}" stop-color="${color}"/>`);
-    return `<linearGradient id="${names[i]}">${stops.join('')}</linearGradient>`;
-  });
-  document.body.insertAdjacentHTML(
-    'beforeend',
-    `<svg aria-hidden="true" width="0" height="0" style="position:absolute">${gradients.join('')}</svg>`,
-  );
-  return [`url(#${names[0]})`, `url(#${names[1]})`] as const;
-}
 
 /** Pieces from each bottom corner: one per this many square pixels of screen, up to a limit. */
 const SPACE = 11_000;

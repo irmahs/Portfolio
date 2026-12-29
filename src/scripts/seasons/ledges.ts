@@ -41,7 +41,6 @@ const heightAt = ({ left, right, leftY, rightY }: Ledge, x: number) =>
   leftY + ((rightY - leftY) * (x - left)) / (right - left);
 
 export function settle(look: Look) {
-  const turns = look.turns?.();
   const ledges = new Map<Element, Ledge>();
   const visible = new Set<Ledge>();
   let ready = false;
@@ -72,7 +71,7 @@ export function settle(look: Look) {
         end.setAttribute('fill', 'none');
         return end;
       });
-      const pile = heap(svg, bank, look, 97 + ledges.size * 7919, turns);
+      const pile = heap(svg, bank, look, 97 + ledges.size * 7919);
       svg.append(...ends);
       element.append(svg);
       ledges.set(svg, { heap: pile, joined: !!bank.joined, ends, left: 0, right: 0, leftY: 0, rightY: 0 });
@@ -104,12 +103,12 @@ export function settle(look: Look) {
         // The fuller the heap, the more falls past.
         if (Math.random() > 0.7 - 0.35 * ledge.heap.fullness(x - ledge.left)) continue;
         ledge.heap.rest(x - ledge.left, landed);
-        ledge.heap.swell(x - ledge.left, landed.size);
+        ledge.heap.swell(x - ledge.left, landed);
         // Next to the end of a panel, the heap swells on the panel beside it too.
         for (const next of visible) {
           if (next === ledge || !next.joined || !ledge.joined) continue;
           if (Math.abs(heightAt(next, next.left) - heightAt(ledge, x)) > 40) continue;
-          next.heap.swell(x - next.left, landed.size);
+          next.heap.swell(x - next.left, landed);
         }
         return true;
       }
