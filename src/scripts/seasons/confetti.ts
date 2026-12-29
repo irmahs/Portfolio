@@ -19,33 +19,19 @@ export const confetti: Piece[] = COLORS.map(([light, dark]) => ({
   stays: true,
 }));
 
-/** A square of paper covered in scraps, in pixels, that repeats. Each pattern has other scraps than the others. */
-const TILE = 60;
-const ROWS = 6;
-
-/** Adds patterns to the page that cover something in confetti when they lie on top of each other. */
-export function scraps(patterns: number) {
-  const spots = Array.from({ length: ROWS * ROWS }, (_, i) => {
-    const size = TILE / ROWS;
-    const row = Math.floor(i / ROWS);
-    // Every other row starts half a scrap further, and no scrap is quite straight.
-    const x = ((i % ROWS) + (row % 2) / 2 + 0.25) * size;
-    const [color, turn] = [COLORS[(i * 2 + row) % COLORS.length], ((i * 47) % 70) - 35];
-    const scrap = (shift: number) =>
-      `<path fill="${color[i % 2]}" transform="translate(${x + shift} ${(row + 0.5) * size}) rotate(${turn})" d="M-6 -4H6V4H-6Z"/>`;
-    // What sticks out on the right comes back in on the left.
-    return x + 8 > TILE ? scrap(0) + scrap(-TILE) : scrap(0);
-  });
-  const names = Array.from({ length: patterns }, (_, i) => `confetti-${i}`);
-  const all = names.map((name, n) => {
-    const some = spots.filter((_, i) => (i * 5 + Math.floor(i / ROWS)) % patterns === n);
-    return `<pattern id="${name}" width="${TILE}" height="${TILE}" patternUnits="userSpaceOnUse">${some.join('')}</pattern>`;
+/** All the colors, softly running into each other. They end as they start, to carry on from panel to panel. */
+export function blend() {
+  const names = ['confetti-behind', 'confetti-front'] as const;
+  const [front, behind] = [0, 1].map((shade) => [...COLORS, COLORS[0]].map((color) => color[shade]));
+  const gradients = [behind, front].map((colors, i) => {
+    const stops = colors.map((color, n) => `<stop offset="${n / COLORS.length}" stop-color="${color}"/>`);
+    return `<linearGradient id="${names[i]}">${stops.join('')}</linearGradient>`;
   });
   document.body.insertAdjacentHTML(
     'beforeend',
-    `<svg aria-hidden="true" width="0" height="0" style="position:absolute">${all.join('')}</svg>`,
+    `<svg aria-hidden="true" width="0" height="0" style="position:absolute">${gradients.join('')}</svg>`,
   );
-  return names.map((name) => `url(#${name})`);
+  return [`url(#${names[0]})`, `url(#${names[1]})`] as const;
 }
 
 /** Pieces from each bottom corner: one per this many square pixels of screen, up to a limit. */

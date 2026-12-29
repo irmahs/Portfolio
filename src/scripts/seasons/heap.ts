@@ -1,17 +1,11 @@
-import { gsap } from '../motion';
-
 /** One long heap on an edge of the page. It only grows where something lands on it. */
 
 export interface Look {
   colors: readonly [behind: string, front: string];
   /** Melts, and runs down over the element. */
   drips?: boolean;
-  /** Slowly turns into something else. */
-  turns?: {
-    colors: readonly [behind: string, front: string];
-    /** Makes fills that cover the heap one after the other. */
-    covers: () => string[];
-  };
+  /** Slowly turns into these colors. Makes them when the heaps are made. */
+  turns?: () => Look['colors'];
 }
 
 export interface Bank {
@@ -118,14 +112,19 @@ function plan(width: number, { depth, joined }: Bank, roll: () => number) {
 export function heap(
   svg: SVGSVGElement,
   bank: Bank,
-  { colors, drips, turns, covers = [] }: Look & { covers?: string[] },
+  { colors, drips }: Look,
   seed: number,
+  turns?: Look['colors'],
 ) {
   const { depth } = bank;
-  const layers = colors.map((fill) => ({ runs: shape('g', { fill }), paper: shape('path', { fill }) }));
+  const layers = colors.map((fill, i) => ({
+    runs: shape('g', { fill }),
+    paper: shape('path', { fill }),
+    cover: turns && shape('path', { fill: turns[i], opacity: '0' }),
+  }));
   const [stuck, loose] = [shape('g'), shape('g')];
-  const covered = covers.map((fill) => shape('path', { fill, opacity: '0' }));
-  svg.append(layers[0].runs, layers[0].paper, stuck, layers[1].runs, layers[1].paper, ...covered, loose);
+  const [behind, front] = layers.map(({ runs, paper, cover }) => [runs, paper, ...(cover ? [cover] : [])]);
+  svg.append(...behind, stuck, ...front, loose);
 
   let width = 0;
   let full = plan(1, bank, dice(seed));
@@ -167,18 +166,13 @@ export function heap(
       return `M0 ${top[0][1].toFixed(1)}${line(top)}L${width} ${under[0][1].toFixed(1)}${line(under)}Z`;
     };
     // The paper behind also shows a little below the one in front, as its shadow.
-    layers[0].paper.setAttribute('d', outline(full.behind, 1.5));
-    const front = outline(full.front, 0);
-    layers[1].paper.setAttribute('d', front);
-    if (turns && turned) {
-      layers.forEach(({ paper }, i) =>
-        paper.setAttribute('fill', gsap.utils.interpolate(colors[i], turns.colors[i], turned)),
-      );
-      covered.forEach((cover, i) => {
-        cover.setAttribute('d', front);
-        cover.setAttribute('opacity', clamp(turned * covered.length - i).toFixed(2));
-      });
-    }
+    const outlines = [outline(full.behind, 1.5), outline(full.front, 0)];
+    layers.forEach(({ paper, cover }, i) => {
+      paper.setAttribute('d', outlines[i]);
+      if (!cover || !turned) return;
+      cover.setAttribute('d', outlines[i]);
+      cover.setAttribute('opacity', turned.toFixed(3));
+    });
 
     for (const { x, half, long, start, element } of drops) {
       const here = between(grown, place(x));

@@ -41,7 +41,7 @@ const heightAt = ({ left, right, leftY, rightY }: Ledge, x: number) =>
   leftY + ((rightY - leftY) * (x - left)) / (right - left);
 
 export function settle(look: Look) {
-  const covers = look.turns?.covers();
+  const turns = look.turns?.();
   const ledges = new Map<Element, Ledge>();
   const visible = new Set<Ledge>();
   let ready = false;
@@ -72,7 +72,7 @@ export function settle(look: Look) {
         end.setAttribute('fill', 'none');
         return end;
       });
-      const pile = heap(svg, bank, { ...look, covers }, 97 + ledges.size * 7919);
+      const pile = heap(svg, bank, look, 97 + ledges.size * 7919, turns);
       svg.append(...ends);
       element.append(svg);
       ledges.set(svg, { heap: pile, joined: !!bank.joined, ends, left: 0, right: 0, leftY: 0, rightY: 0 });
