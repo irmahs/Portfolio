@@ -19,7 +19,7 @@ const ginkgo = (light: string, dark: string): Fold[] => [
 const leaves = [maple('#f28a3c', '#dc6c26'), ginkgo('#fbd45c', '#e9b233')].map(folded);
 
 const air: Air = {
-  pieces: leaves.map((picture) => ({ picture, size: [15, 30], spin: 0.7, flip: 1.1 })),
+  pieces: leaves.map((picture) => ({ picture, size: [15, 30], spin: 0.7, flip: 1.1, stays: true })),
   space: 56_000,
   most: 24,
   fall: [28, 58],
@@ -29,6 +29,6 @@ const air: Air = {
   opacity: [0.8, 1],
 };
 
-const look: Look = { colors: ['#a85c26', '#d98b40'], keeps: true };
+const look: Look = { colors: ['#a85c26', '#d98b40'] };
 
 export const autumn = { air, look };

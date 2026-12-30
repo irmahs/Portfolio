@@ -1,5 +1,6 @@
 import { gsap } from 'gsap';
 import { CustomEase } from 'gsap/CustomEase';
+import { root } from './page';
 
 gsap.registerPlugin(CustomEase);
 
@@ -17,5 +18,9 @@ export const SETTLE = curve(0.05, 0.7, 0.1, 1);
 export const PAGE = 3.8;
 
 gsap.defaults({ ease: SOFT });
+
+/** Runs something this many seconds after the page has appeared, or at once if there is no opening. */
+export const opened = (seconds: number, then: () => void) =>
+  gsap.delayedCall(root.classList.contains('opening') ? PAGE + seconds : 0, then);
 
 export { gsap };

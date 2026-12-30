@@ -1,20 +1,32 @@
 import { calm, find, root } from '../page';
-import { fill } from './air';
+import { type Air, fill } from './air';
 import { autumn } from './autumn';
+import { birthday, isBirthday } from './birthday';
+import type { Look } from './heap';
 import { settle } from './ledges';
 import { spring } from './spring';
 import { summer } from './summer';
 import { winter } from './winter';
 
+interface Season {
+  air: Air;
+  look: Look;
+  /** Something that happens once, at the start. */
+  start?: () => void;
+}
+
 /**
  * Something falls over the whole page and piles up on the edges it lands on: snow in winter, cherry blossom in spring,
- * slices of citrus fruit in summer, leaves in autumn. Add ?season=spring to the address to see one early.
+ * slices of citrus fruit in summer, leaves in autumn. On Irma's birthday, the snow turns into confetti.
+ * Add ?season=spring to the address to see one early, or ?season=birthday.
  */
-const seasons = new Map(Object.entries({ winter, spring, summer, autumn }));
+const year = [winter, spring, summer, autumn];
+const seasons = new Map<string, Season>(Object.entries({ winter, spring, summer, autumn, birthday }));
 
 const asked = new URLSearchParams(location.search).get('season') ?? '';
-const now = [...seasons.values()][Math.floor(((new Date().getMonth() + 1) % 12) / 3)];
-const season = seasons.get(asked) ?? now;
+const today = new Date();
+const now = isBirthday(today) ? birthday : year[Math.floor(((today.getMonth() + 1) % 12) / 3)];
+const season: Season = seasons.get(asked) ?? now;
 
 const button = find('.season');
 let started = false;
@@ -25,6 +37,7 @@ function show(on: boolean) {
   if (!on || started) return;
   started = true;
   fill(season.air, settle(season.look));
+  season.start?.();
 }
 
 function stored() {
