@@ -12,7 +12,7 @@ My portfolio as a paper map: it unfolds, follows the cities I have lived in, and
 - **Where next?:** three cards (past, present, future), then how to reach me
 - **The gecko**, beside the language switch (top left on a phone): back to [irmahs.dev](https://irmahs.dev), in the same tab
 - English and French, with the matching CV. The choice is remembered.
-- Something falls and settles on the page in every season: snow in winter, cherry blossom in spring, a lemon and lime slushy in summer, leaves in autumn. The party popper at the top turns it off, and the choice is remembered. On 2 January, confetti bursts over the page and slowly takes the place of the snow. Add `?season=spring` to the address to see one early, or `?season=birthday`.
+- Something falls and settles on the page in every season: snow in winter, cherry blossom in spring, a lemon and lime slushy in summer, leaves in autumn. The party popper at the top turns it off, and the choice is remembered. On 2 January, confetti bursts over the page and slowly takes the place of the snow, with a birthday wish. Add `?season=spring` to the address to see one early, or `?season=birthday`.
 - No animations for visitors whose device asks for reduced motion
 
 ## Built with
