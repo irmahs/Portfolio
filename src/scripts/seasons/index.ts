@@ -13,6 +13,8 @@ interface Season {
   look: Look;
   /** Something that happens once, at the start. */
   start?: () => void;
+  /** Words for everyone, also for visitors who asked for less motion. */
+  greet?: () => void;
 }
 
 /**
@@ -38,6 +40,7 @@ function show(on: boolean) {
   started = true;
   fill(season.air, settle(season.look));
   season.start?.();
+  season.greet?.();
 }
 
 function stored() {
@@ -59,4 +62,5 @@ button.addEventListener('click', () => {
 });
 
 // Visitors who asked for less motion get neither the decorations nor the button.
-if (!calm) show(stored() !== 'off');
+if (calm) season.greet?.();
+else show(stored() !== 'off');

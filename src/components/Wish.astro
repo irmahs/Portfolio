@@ -1,0 +1,15 @@
+---
+/** A birthday wish that src/scripts/seasons/wish.ts shows for a moment. Empty until then, so screen readers say it. */
+import '../styles/wish.css';
+import Art from './Art.astro';
+import T from './T.astro';
+---
+
+<output class="wishes">
+  <template>
+    <span class="wish">
+      <Art name="icons/cake" />
+      <T text={{ en: 'Happy birthday to Irma!', fr: 'Joyeux anniversaire à Irma&nbsp;!' }} />
+    </span>
+  </template>
+</output>
